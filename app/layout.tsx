@@ -6,8 +6,6 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import './globals.css'
-import Xsh from "@/components/xsh"
-import XanBot  from "@/components/xanBot"
 
 
 const inter = Inter({ subsets: ["latin"] })
@@ -76,14 +74,13 @@ export default function RootLayout({
           }}
         />
 
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <div className="flex flex-col min-h-screen">
             <Header />
             <div className="flex-grow">{children}</div>
             <Footer />
           </div>
-          <Xsh />
-          <XanBot />
+
         </ThemeProvider>
       </body>
     </html>
