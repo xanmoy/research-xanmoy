@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Github, Linkedin, Mail, Twitter, GraduationCap } from "lucide-react"
+import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 
 const skills = [
@@ -37,7 +37,7 @@ export default function AboutPage(){
   </section>
   <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">PROFESSIONAL JOURNEY</span><h2>Where I’ve worked.</h2></div></div><CorporateExperience/></section>
   <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">ACADEMIC BACKGROUND</span><h2>Education.</h2></div></div>
-    <div className="pf-experience-row"><div className="pf-degree-icon"><GraduationCap size={25}/></div><div><h3>B.Tech – Computer Science &amp; Engineering</h3><p>Maulana Abul Kalam Azad University of Technology</p><p>CGPA: 7.87/10</p></div><span>2021 — 2025</span></div>
+    <div className="pf-experience-row"><div className="pf-org-logo"><img src="https://phd.makautwb.ac.in/images/img-2.png" alt="MAKAUT university logo" width={48} height={48} loading="lazy" referrerPolicy="no-referrer"/></div><div><h3>B.Tech – Computer Science &amp; Engineering</h3><p>Maulana Abul Kalam Azad University of Technology</p><p>CGPA: 7.87/10</p></div><span>2021 — 2025</span></div>
   </section>
   <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">MY TOOLKIT</span><h2>What I work with.</h2></div></div>
     <div className="pf-skill-grid">{skills.map(group=><div className="pf-skill-group" key={group.title}><h3>{group.title}</h3><div className="pf-skill-items">{group.items.map(item=><span key={item}>{item}</span>)}</div></div>)}</div>
