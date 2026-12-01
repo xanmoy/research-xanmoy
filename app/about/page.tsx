@@ -31,7 +31,7 @@ export default function AboutPage(){
       </div>
     </div>
     <figure className="pf-about-portrait">
-      <img src="/profile.webp" alt="Portrait of Tanmoy Ganguly" width={1536} height={1536} decoding="async"/>
+      <img src="https://res.cloudinary.com/ccxvo8lk/image/upload/v1796126130/IMG_20261201_161819_231.jpg" alt="Portrait of Tanmoy Ganguly" width={1536} height={1536} decoding="async"/>
       <figcaption><strong>Tanmoy Ganguly</strong><span>Data engineering · Kolkata, India</span></figcaption>
     </figure>
   </section>
