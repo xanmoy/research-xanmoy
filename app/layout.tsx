@@ -13,20 +13,20 @@ const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "Tanmoy Ganguly | Data Engineer",
-  description: "Data engineering, ETL pipelines, Python, SQL, analytical databases and cloud data platforms.",
-  metadataBase: new URL("https://xanmoy.in"), 
+  description: "Data engineering, reliable pipelines, research and open-source projects. Explore my work and technical writing.",
+  metadataBase: new URL("https://www.xanmoy.dev"), 
 
   openGraph: {
     title: "Tanmoy Ganguly | Data Engineer",
-    description: "Data engineering, ETL pipelines, Python, SQL, analytical databases and cloud data platforms.",
-    url: "https://xanmoy.in",
+    description: "Data engineering, reliable pipelines, research and open-source projects. Explore my work and technical writing.",
+    url: "https://www.xanmoy.dev",
     siteName: "Tanmoy Ganguly",
     images: [
       {
-        url: "/og-image.png", 
+        url: "/api/social-card?v=2", 
         width: 1200,
         height: 630,
-        alt: "Tanmoy Ganguly - OG Preview",
+        alt: "xanmoy — I build with data",
       },
     ],
     locale: "en_US",
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tanmoy Ganguly | Data Engineer",
-    description: "Data engineering, ETL pipelines, Python, SQL, analytical databases and cloud data platforms.",
-    images: ["/og-image.png"], 
+    description: "Data engineering, reliable pipelines, research and open-source projects. Explore my work and technical writing.",
+    images: ["/api/social-card?v=2"], 
     creator: "@xanmoy",
   },
 }
@@ -60,7 +60,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               "name": "Tanmoy Ganguly",
-              "url": "https://xanmoy.in",
+              "url": "https://www.xanmoy.dev",
               "sameAs": [
                 "https://github.com/xanmoy",
                 "https://twitter.com/xanmoy",
