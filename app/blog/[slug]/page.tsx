@@ -1,17 +1,20 @@
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react"
 import { getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/data/blog-data"
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-    const post = getBlogPostBySlug(params.slug)
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params
+    const post = getBlogPostBySlug(slug)
 
     if (!post) {
         notFound()
     }
+
+    if (post.externalUrl) redirect(post.externalUrl)
 
     const relatedPosts = post.relatedPosts ? getRelatedBlogPosts(post.relatedPosts) : []
 

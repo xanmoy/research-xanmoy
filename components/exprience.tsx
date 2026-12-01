@@ -4,9 +4,9 @@ import { GraduationCap, School, Building2 } from "lucide-react";
 
 const ExprienceData = [
     {
-        title: "CLIRNET – MIS Executive",
+        title: "CLIRNET Services Pvt. Ltd. – MIS Executive",
         location: "Kolkata, India",
-        description: "Develop ETL and data processing workflows with Python, SQL and ClickHouse; build reusable validation frameworks and FastAPI extraction services, and support analytics on AWS.",
+        description: "Design and develop ETL workflows using Python and SQL, work with ClickHouse and Airbyte-based replication, build reusable data quality and validation frameworks, develop FastAPI bulk extraction services, and integrate analytical datasets with Power BI.",
         year: "2026 – Present",
         icon: <Building2 size={20} />,
         side: "left",
@@ -32,7 +32,7 @@ const ExprienceData = [
 export default function ExprienceTimeline() {
     return (
         <section className="relative px-4 md:px-12 py-20 bg-background text-white">
-            <h2 className="text-3xl font-bold mb-16 text-center">Exprience</h2>
+            <h2 className="text-3xl font-bold mb-16 text-center">Work Experience</h2>
             <div className="relative w-full max-w-4xl mx-auto">
                 {/* Vertical center line */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1 bg-primary/30 h-full z-0" />

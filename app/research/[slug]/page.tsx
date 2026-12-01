@@ -6,8 +6,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { ArrowLeft, ExternalLink, FileText, Users } from "lucide-react"
 import { getRelatedResearchProjects, getResearchProjectBySlug } from "@/lib/data/research-data"
 
-export default function ResearchProjectPage({ params }: { params: { slug: string } }) {
-    const project = getResearchProjectBySlug(params.slug)
+export default async function ResearchProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params
+    const project = getResearchProjectBySlug(slug)
 
     if (!project) {
         notFound()

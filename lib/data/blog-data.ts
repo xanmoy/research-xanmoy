@@ -13,6 +13,7 @@ export type BlogPost = {
   tags: string[];
   content: BlogContent[];
   relatedPosts?: string[];
+  externalUrl?: string;
 };
 
 export type BlogContent = {
@@ -32,6 +33,19 @@ export type BlogContent = {
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    id: "etl-quality-checks",
+    slug: "five-data-quality-checks-i-add-to-every-etl-job",
+    title: "Five Data Quality Checks I Add to Every ETL Job",
+    excerpt: "A practical article on five data quality checks for ETL jobs.",
+    date: "LinkedIn article",
+    readTime: "External article",
+    author: { name: "Tanmoy Ganguly", avatar: "/placeholder.svg" },
+    coverImage: "/blog/etl-quality.svg",
+    tags: ["Data Engineering", "ETL", "Data Quality"],
+    externalUrl: "https://www.linkedin.com/pulse/five-data-quality-checks-i-add-every-etl-job-tanmoy-ganguly-ab6bf",
+    content: [{ type: "paragraph", content: "Read the original article on LinkedIn." }],
+  },
   {
     id: "1",
     slug: "optimizing-neural-networks-edge-devices",

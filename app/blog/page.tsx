@@ -22,7 +22,7 @@ export default function BlogPage() {
           </motion.h1>
           {/* <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Blog & Publications</h1> */}
           <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
-            Sharing insights, research findings, and technical tutorials on computer science topics.
+            Sharing practical insights on data engineering, data quality, cloud platforms and applied computing.
           </p>
         </div>
 
@@ -34,12 +34,9 @@ export default function BlogPage() {
 
         <h2 className="text-3xl font-bold mt-20 mb-8 text-white">Academic Publications</h2>
         <div className="space-y-6">
-          {/* {publications.map((publication) => (
+          {publications.map((publication) => (
             <PublicationCard key={publication.id} publication={publication} />
-          ))} */}
-          <p className="text-neutral-400 text-center">
-            The publications section is currently under construction. Please check back later for updates.
-          </p>
+          ))}
           
         </div>
       </div>
@@ -60,33 +57,12 @@ type Publication = {
 const publications: Publication[] = [
   {
     id: 1,
-    title: "A Novel Approach to Federated Learning with Differential Privacy Guarantees",
-    authors: "J. Smith, A. Johnson, R. Williams",
-    conference: "International Conference on Machine Learning (ICML)",
-    year: "2023",
-    abstract:
-      "This paper presents a novel approach to federated learning that provides strong differential privacy guarantees while maintaining high model accuracy.",
-    link: "#",
-  },
-  {
-    id: 2,
-    title: "Quantum Algorithms for Graph Problems: A Comprehensive Survey",
-    authors: "R. Williams, S. Chen, T. Garcia",
-    conference: "ACM Quantum Computing Journal",
-    year: "2022",
-    abstract:
-      "A comprehensive survey of quantum algorithms for solving graph problems, including shortest path, maximum flow, and graph coloring.",
-    link: "#",
-  },
-  {
-    id: 3,
-    title: "Scalable Distributed Training of Large Language Models",
-    authors: "A. Johnson, J. Smith, L. Davis",
-    conference: "Conference on Neural Information Processing Systems (NeurIPS)",
-    year: "2022",
-    abstract:
-      "This paper presents techniques for scaling the distributed training of large language models across thousands of GPUs.",
-    link: "#",
+    title: "AI-Powered Personalization and Decision Support in E-Commerce: The NearKart Platform",
+    authors: "Academic capstone project",
+    conference: "IJSRST, Vol. 12, Issue 14, pp. 424–432",
+    year: "2025",
+    abstract: "Research on e-commerce personalization and decision support. DOI identifier: IJSRST25121440.",
+    link: "/research/nearkart",
   },
 ]
 
@@ -121,8 +97,8 @@ function BlogPostCard({ post }: { post: (typeof blogPosts)[0] }) {
       </CardContent>
       <CardFooter>
         <Button className="text-indigo-400 bg-transparent hover:bg-indigo-600/30 hover:text-indigo-300 p-3" asChild>
-          <Link href={`/blog/${post.slug}`}>
-            <span>Read More</span>
+          <Link href={post.externalUrl || `/blog/${post.slug}`} target={post.externalUrl ? "_blank" : undefined} rel={post.externalUrl ? "noopener noreferrer" : undefined}>
+            <span>{post.externalUrl ? "Read on LinkedIn" : "Read More"}</span>
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>

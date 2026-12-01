@@ -23,43 +23,22 @@ export default function ResearchPage() {
             Research Projects
           </motion.h1>
           <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
-            Exploring the frontiers of computer science through innovative research and practical applications.
+            Exploring data engineering, reliable data infrastructure, and applied artificial intelligence through practical projects and academic research.
           </p>
         </div>
 
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> */}
-        <div className="flex flex-col items-center justify-center space-y-6">
-          {/* {researchProjects.map((project) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {researchProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
-          ))} */}
-          <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed text-center">
-            Research projects are currently not available. Please check back later.
-          </p>
+          ))}
         </div>
 
         <h2 className="text-3xl font-bold mt-20 mb-8 text-white">Research Areas</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <ResearchArea
-            title="Artificial Intelligence & Machine Learning"
-            description="Developing novel algorithms and approaches for machine learning, deep learning, and reinforcement learning with applications in computer vision, natural language processing, and decision-making systems."
-            topics={["Neural Networks", "Reinforcement Learning", "Computer Vision", "NLP"]}
-          />
-          <ResearchArea
-            title="Distributed Systems & Cloud Computing"
-            description="Designing scalable, reliable, and efficient distributed systems for modern computing environments, with a focus on cloud-native architectures, consensus algorithms, and fault tolerance."
-            topics={["Consensus Algorithms", "Fault Tolerance", "Scalability", "Cloud-Native"]}
-          />
-          <ResearchArea
-            title="Quantum Computing"
-            description="Exploring quantum algorithms, quantum machine learning, and quantum simulation techniques to solve problems that are intractable for classical computers."
-            topics={["Quantum Algorithms", "Quantum ML", "Quantum Simulation"]}
-          />
-          <ResearchArea
-            title="Cybersecurity & Privacy"
-            description="Investigating novel approaches to secure systems and networks, with a focus on privacy-preserving computation, secure multi-party computation, and cryptographic protocols."
-            topics={["Privacy-Preserving ML", "Secure Computation", "Cryptography"]}
-          />
-         
+          <ResearchArea title="Data Engineering & Quality" description="Exploring reliable ETL workflows, data integration, validation and pipeline observability." topics={["ETL/ELT", "Data Quality", "Apache Airflow"]} />
+          <ResearchArea title="Distributed Data Systems" description="Exploring distributed processing, analytical databases and lakehouse architectures." topics={["Apache Spark", "ClickHouse", "Lakehouse"]} />
+          <ResearchArea title="Cloud Data Platforms" description="Studying cloud-native data infrastructure and modern analytics platforms." topics={["AWS", "Microsoft Fabric", "Databricks"]} />
+          <ResearchArea title="AI-Ready Data & Retrieval" description="Exploring document processing, vector embeddings and retrieval-augmented generation." topics={["RAG", "FAISS", "LangChain"]} />
         </div>
       </div>
     </main>

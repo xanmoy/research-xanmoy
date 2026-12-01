@@ -34,10 +34,10 @@ export function Hero() {
                     Hi, I’m <span className="text-indigo-500">Tanmoy</span>
                 </motion.h1>
                 <h2 className="text-xl md:text-3xl font-medium text-neutral-300 mb-6 max-w-5xl">
-                    Data Engineer | Python, SQL, ETL & Cloud Data Platforms
+                    A Data Engineer. Focused on building reliable data systems, scalable pipelines, and solving real-world problems.
                 </h2>
                 <p className="text-base md:text-xl text-neutral-400 max-w-6xl md:max-w-6xl lg:max-w-5xl xl:max-w-4xl mb-10">
-                    I build reliable data pipelines, automated extraction services and analytical data systems, with a focus on data quality and reusable engineering.
+                    Passionate about data infrastructure, automation, and transforming raw data into reliable, meaningful information.
                 </p>
             </motion.div>
 
