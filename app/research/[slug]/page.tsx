@@ -17,8 +17,8 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
     const relatedProjects = project.relatedProjects ? getRelatedResearchProjects(project.relatedProjects) : []
 
     return (
-        <main className="min-h-screen bg-neutral-950 pt-24">
-            <div className="container py-12 px-4 md:py-16 max-w-6xl mx-auto">
+        <main className="pf-home pf-subpage">
+            <div className="pf-detail">
                 <Link
                     href="/research"
                     className="inline-flex items-center text-neutral-400 hover:text-indigo-400 transition-colors mb-8"
@@ -27,7 +27,7 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
                     <span>Back to Research Projects</span>
                 </Link>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div className="pf-detail-grid">
                     <div className="lg:col-span-2">
                         <div className="mb-6">
                             <div className="flex flex-wrap gap-2 mb-4">
@@ -38,11 +38,11 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
                                 ))}
                             </div>
 
-                            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white">{project.title}</h1>
+                            <h1 className="pf-detail-title">{project.title}</h1>
                             <p className="text-xl text-neutral-300">{project.description}</p>
                         </div>
 
-                        <div className="rounded-2xl overflow-hidden mb-10 bg-neutral-900">
+                        <div className="pf-cover">
                             <img
                                 src={project.image || "/placeholder.svg"}
                                 alt={project.title}
@@ -51,7 +51,7 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
                         </div>
                     </div>
 
-                    <div className="lg:col-span-1">
+                    <div className="pf-detail-sidebar">
                         {project.team && (
                             <Card className="bg-neutral-900 border-neutral-800 mb-6 rounded-xl">
                                 <CardContent className="p-6">

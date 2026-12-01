@@ -140,6 +140,8 @@ const projects: Project[] = [
 ];
 
 
+const covers: Record<number, string> = {10:"/projects/databridge.svg",11:"/projects/portal.svg",12:"/projects/medinova.svg",13:"/projects/nearkart.svg"};
+
 const ProjectCard = ({ project, colorIndex }: { project: any; colorIndex: number }) => {
     const gradientColors = [
         "from-blue-900/20 to-blue-600/10",
@@ -162,6 +164,7 @@ const ProjectCard = ({ project, colorIndex }: { project: any; colorIndex: number
 
     return (
         <Card className={`bg-gradient-to-br ${gradient} border border-neutral-800 hover:border-indigo-500/50 transition-all duration-300 rounded-2xl shadow-lg hover:shadow-indigo-900/10`}>
+            {covers[project.id] ? <div className="pf-cover"><img src={covers[project.id]} alt="" width={1200} height={720}/></div> : <div className="pf-cover pf-code-cover"><span>SOFTWARE PROJECT · {project.year}</span><strong>{project.title}</strong></div>}
             <CardHeader className="space-y-2">
                 <div className="flex justify-between items-start">
                     <CardTitle className="text-white text-lg font-semibold tracking-tight">

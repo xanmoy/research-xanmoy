@@ -9,19 +9,19 @@ import { motion } from "framer-motion"
 
 export default function BlogPage() {
   return (
-    <main className="min-h-screen bg-neutral-950 pt-2">
-      <div className="container py-12 px-4 md:py-16 max-w-6xl mx-auto">
-        <div className="text-center mb-12">
+    <main className="pf-home pf-subpage">
+      <div className="pf-research-inner">
+        <div className="pf-subhero">
           <motion.h1
-            className="text-5xl md:text-5xl lg:text-7xl font-bold mb-4 text-center leading-tight tracking-tight"
+            className="pf-subtitle"
             initial={{ opacity: 0, y: 100 }}
             animate={{ opacity: 1, y: 0 }}
-            style={{ fontFamily: 'Brandon Grotesque, sans-serif' }}
+            
           >
-            Blog & Publications
+            Writing.<br/><em>Learning out loud.</em>
           </motion.h1>
           {/* <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Blog & Publications</h1> */}
-          <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
+          <p className="pf-subintro">
             Sharing practical insights on data engineering, data quality, cloud platforms and applied computing.
           </p>
         </div>
@@ -69,7 +69,7 @@ const publications: Publication[] = [
 function BlogPostCard({ post }: { post: (typeof blogPosts)[0] }) {
   return (
     <Card className="bg-neutral-900 border-neutral-800 overflow-hidden hover:border-indigo-600/50 transition-all duration-300 h-full flex flex-col rounded-2xl">
-      <div className="h-48 overflow-hidden bg-neutral-800">
+      <div className="pf-cover">
         <img src={post.coverImage || "/placeholder.svg"} alt={post.title} className="w-full h-full object-cover" />
       </div>
       <CardHeader>

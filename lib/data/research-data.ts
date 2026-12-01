@@ -42,7 +42,7 @@ export const researchProjects: ResearchProject[] = [
         slug: "nearkart",
         title: "AI-Powered Personalization and Decision Support in E-Commerce: The NearKart Platform",
         description: "Published academic capstone research on e-commerce personalization, ETL workflows, data validation and cloud deployment.",
-        image: "/placeholder.svg",
+        image: "/projects/nearkart.svg",
         tags: ["Data Engineering", "Apache Airflow", "Python", "Machine Learning", "AWS"],
         content: [
             { type: "heading", content: "Project Overview" },
@@ -59,7 +59,7 @@ export const researchProjects: ResearchProject[] = [
         slug: "medinova-ai",
         title: "MediNova AI – Retrieval-Augmented Generation",
         description: "A medical assistant project using vector embeddings, semantic search and retrieval-augmented generation.",
-        image: "/placeholder.svg",
+        image: "/projects/medinova.svg",
         tags: ["Python", "RAG", "LangChain", "FAISS", "Llama2"],
         content: [
             { type: "heading", content: "Project Overview" },
