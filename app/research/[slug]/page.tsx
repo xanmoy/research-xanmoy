@@ -115,7 +115,7 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
                     </div>
                 </div>
 
-                <div className="prose prose-invert prose-lg max-w-none">
+                <div className="pf-paper-body">
                     {project.content.map((section, index) => {
                         switch (section.type) {
                             case "paragraph":
@@ -166,7 +166,7 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
                                 return (
                                     <blockquote
                                         key={index}
-                                        className="border-l-4 border-indigo-500 pl-4 py-1 my-6 text-neutral-300 italic"
+                                        className="pf-paper-note"
                                     >
                                         {section.content}
                                     </blockquote>
