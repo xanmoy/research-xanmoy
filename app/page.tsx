@@ -6,7 +6,7 @@ import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Database, CheckCircle
 const projects = [
   { title: "DataBridge", label: "01 / OPEN SOURCE IN DEVELOPMENT", description: "A modular toolkit for building repeatable data extraction, transformation and validation workflows.", href: "/projects/databridge", kind: "bridge", tags: "Python · ETL · Data quality" },
   { title: "Data Extraction Portal", label: "02 / PROFESSIONAL PROJECT", description: "An internal platform that makes bulk analytical data exports accessible through a simple interface.", href: "/about", kind: "portal", tags: "ClickHouse · FastAPI · Streamlit" },
-  { title: "MediNova AI", label: "04 / APPLIED AI", description: "A document-grounded medical information prototype using Llama 2, FAISS retrieval and a Chainlit chat interface.", href: "/research/medinova-ai", kind: "retrieval", tags: "RAG · Llama 2 · FAISS · Chainlit" },
+  { title: "MediNova AI", label: "04 / APPLIED AI", description: "A document-grounded medical information prototype using Llama 2, FAISS retrieval and a Chainlit chat interface.", href: "/projects/medinova-ai", kind: "retrieval", tags: "RAG · Llama 2 · FAISS · Chainlit" },
 ]
 
 function ProjectVisual({kind}: {kind: string}) {

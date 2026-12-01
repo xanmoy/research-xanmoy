@@ -4,6 +4,7 @@ import type { FormEvent, KeyboardEvent } from "react"
 import { useRouter } from "next/navigation"
 import { TerminalIcon, ArrowRight } from "lucide-react"
 import { researchProjects } from "@/lib/data/research-data"
+import { medinovaProject } from "@/lib/data/medinova-data"
 import { blogPosts } from "@/lib/data/blog-data"
 
 type Entry={command:string;output:string;cwd:string}
@@ -35,7 +36,7 @@ export function Terminal(){
    case "about": output="Tanmoy Ganguly\nData engineering professional based in Kolkata, India.\nFocused on reliable data systems, ETL pipelines and automation.";break
    case "experience":output="CLIRNET — MIS Executive (2026–Present)\nPwC Acceleration Center India — Digital Assurance & Transparency Associate (Oct 2025–Apr 2026)\n\nUse goto about for the full experience and volunteering history.";break
    case "skills":output="Python · SQL · ETL/ELT · ClickHouse · Airbyte · Airflow\nFastAPI · Pandas · Docker · AWS · Power BI\nCurrently learning: Spark, Kafka, Databricks and Microsoft Fabric";break
-   case "projects":output="DataBridge — Modular ETL framework\nEnterprise Data Extraction Portal — Automated analytical exports\n"+researchProjects.map(p=>p.title).join("\n")+"\n\nUse goto projects for more.";break
+   case "projects":output="DataBridge — Modular ETL framework\nEnterprise Data Extraction Portal — Automated analytical exports\n"+medinovaProject.title+"\n\nUse goto projects for more.";break
    case "research":output=researchProjects.map(p=>p.title).join("\n")+"\n\nUse goto research for details.";break
    case "blog":output=blogPosts.map(p=>p.title).join("\n")+"\n\nUse goto blog to read.";break
    case "contact":output="Email: xanmoy.sh@gmail.com\nGitHub: github.com/xanmoy\nLinkedIn: linkedin.com/in/xanmoy\n\nUse goto contact to send a message.";break

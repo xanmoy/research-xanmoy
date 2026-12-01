@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -8,6 +8,7 @@ import { getRelatedResearchProjects, getResearchProjectBySlug } from "@/lib/data
 
 export default async function ResearchProjectPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
+    if (slug === "medinova-ai") permanentRedirect("/projects/medinova-ai")
     const project = getResearchProjectBySlug(slug)
 
     if (!project) {
