@@ -5,6 +5,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { FloatingShell } from "@/components/floating-shell"
 import './globals.css'
 
 
@@ -79,6 +80,7 @@ export default function RootLayout({
             <Header />
             <div className="flex-grow">{children}</div>
             <Footer />
+            <FloatingShell />
           </div>
 
         </ThemeProvider>
