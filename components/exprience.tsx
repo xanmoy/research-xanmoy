@@ -4,26 +4,29 @@ import { GraduationCap, School, Building2 } from "lucide-react";
 
 const ExprienceData = [
     {
-        title: "PricewaterhouseCoopers (PWC AC India) - Associate",
+        title: "CLIRNET – MIS Executive",
         location: "Kolkata, India",
-        description:
-            "I am a DAT Associate at PwC, currently focused on leveraging data-driven insights and technology solutions to address complex business challenges.",
-        year: "2025 - present",
+        description: "Develop ETL and data processing workflows with Python, SQL and ClickHouse; build reusable validation frameworks and FastAPI extraction services, and support analytics on AWS.",
+        year: "2026 – Present",
         icon: <Building2 size={20} />,
         side: "left",
     },
-    
     {
-        title: "Cloud Lead at Google Developer Groups (GDG)",
+        title: "PwC Acceleration Center India – DAT Associate",
         location: "Kolkata, India",
-        description:
-            "I lead cloud computing initiatives, mentor students, and organize workshops to foster learning and innovation in cloud technologies.",
-        year: "2024 - 2025",
+        description: "Supported PwC Canada engagement teams with Python, SQL and Alteryx workflows for enterprise financial data transformation, reconciliation and validation.",
+        year: "Oct 2025 – Apr 2026",
+        icon: <Building2 size={20} />,
+        side: "right",
+    },
+    {
+        title: "Cloud Computing Lead – GDG on Campus",
+        location: "Kolkata, India",
+        description: "Led cloud-focused technical sessions and organized knowledge-sharing programs.",
+        year: "2024 – 2025",
         icon: <Building2 size={20} />,
         side: "left",
     },
-    
-
 ];
 
 export default function ExprienceTimeline() {

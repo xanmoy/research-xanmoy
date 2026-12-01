@@ -7,9 +7,9 @@ import { ArrowRight } from "lucide-react"
 
 export function OpenSourceProjects() {
   return (
-      <div className='container pt-6 pb-12 px-6 md:pb-16 max-w-6xl mx-auto'>
+      <div id="projects" className='container pt-6 pb-12 px-6 md:pb-16 max-w-6xl mx-auto'>
           <h2 className="text-3xl text-center pb-5 font-bold mt-20 mb-8 text-white">
-              Open Source Projects
+              Selected Projects
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {projects.map((project, index) => (
@@ -29,11 +29,15 @@ type Project = {
     conference: string
     year: string
     abstract: string
-    link: string
+    link?: string
     tags?: string[]
 }
 
 const projects: Project[] = [
+    { id: 10, title: "DataBridge – Modular ETL Framework", authors: "Tanmoy Ganguly", conference: "Data Engineering", year: "2026", abstract: "A modular Python ETL framework for database extraction, transformation, data enrichment and validation, with execution monitoring and automated tests. An open-source edition is in development.", link: "https://github.com/databridge-labs/docs", tags: ["Python", "SQL", "ETL", "Data Quality", "pytest"] },
+    { id: 11, title: "Enterprise Data Extraction Portal", authors: "Tanmoy Ganguly", conference: "Professional Project · Internal", year: "2026", abstract: "An API-driven platform for on-demand bulk analytical data exports, with automated validation, compressed file generation and execution monitoring. Internal source code and data are not public.", tags: ["Python", "ClickHouse", "FastAPI", "Streamlit"] },
+    { id: 12, title: "MediNova AI", authors: "Tanmoy Ganguly", conference: "AI & Data Retrieval", year: "2025", abstract: "A retrieval-augmented generation medical assistant using document processing, vector embeddings and semantic search.", tags: ["Python", "LangChain", "FAISS", "Llama2"] },
+    { id: 13, title: "NearKart", authors: "Tanmoy Ganguly and Team", conference: "Academic Research", year: "2025", abstract: "An academic e-commerce personalization project incorporating ETL workflows, data validation and cloud deployment.", tags: ["Python", "Apache Airflow", "Pandas", "Docker", "AWS"], link: "/research" },
     {
         id: 1,
         title: "WhatsApp Desktop for Linux",
@@ -194,17 +198,17 @@ const ProjectCard = ({ project, colorIndex }: { project: any; colorIndex: number
                 )}
             </CardContent>
 
-            <CardFooter className="pt-4">
+            {project.link && <CardFooter className="pt-4">
                 <Button
                     variant="outline"
                     className="border-indigo-600/50 text-indigo-300 hover:bg-indigo-950 hover:text-indigo-200 transition"
                     asChild
                 >
                     <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                        Get Source
+                        View Project
                     </Link>
                 </Button>
-            </CardFooter>
+            </CardFooter>}
         </Card>
     );
 };

@@ -27,16 +27,12 @@ export default function AboutPage() {
                     Tanmoy Ganguly
                   </h1>
                   <p className="text-indigo-500 mb-4">
-                    Software Engineer 
+                    Data Engineer
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-6">
                     {[
-                      "AI",
-                      "Machine Learning",
-                      "Microservices",
-                      "Full Stack Development",
-                      "Cloud Computing",
+                      "Python", "SQL", "ETL", "ClickHouse", "Cloud Data Platforms",
                     ].map((skill) => (
                       <Badge
                         key={skill}
@@ -50,22 +46,22 @@ export default function AboutPage() {
 
                   <div className="space-y-3">
                     <SocialLink
-                      href="mailto:xanmoy.tsx@gmail.com"
+                      href="mailto:xanmoy.sh@gmail.com"
                       icon={<Mail className="h-5 w-5" />}
-                      label="xanmoy.tsx@gmail.com"
+                      label="xanmoy.sh@gmail.com"
                     />
                     <SocialLink
-                      href="https://github.com"
+                      href="https://github.com/xanmoy"
                       icon={<Github className="h-5 w-5" />}
                       label="github.com/xanmoy"
                     />
                     <SocialLink
-                      href="https://twitter.com"
+                      href="https://twitter.com/xanmoy"
                       icon={<Twitter className="h-5 w-5" />}
                       label="@xanmoy"
                     />
                     <SocialLink
-                      href="https://linkedin.com"
+                      href="https://linkedin.com/in/xanmoy"
                       icon={<Linkedin className="h-5 w-5" />}
                       label="linkedin.com/in/xanmoy"
                     />
@@ -86,36 +82,9 @@ export default function AboutPage() {
                 About Me
               </motion.h1>
               <div className="prose prose-invert max-w-none">
-                <p>
-                  {" "}
-                  I'm Tanmoy Ganguly, a data-driven software engineer and
-                  final-year Computer Science student, specializing in machine
-                  learning, intelligent systems, and full-stack development.
-                  With over 3 years of experience, I’ve built data-centric
-                  applications using Python, scikit-learn, and SQL, and I'm
-                  currently exploring deep learning, LLMs, and vector search
-                  technologies.{" "}
-                </p>{" "}
-                <p>
-                  {" "}
-                  My work blends applied machine learning with modern web
-                  engineering. Notable projects include{" "}
-                  <strong>NearKart</strong>, a personalized shopping platform
-                  using ML-based product recommendations and microservices, and{" "}
-                  <strong>Medinova AI</strong>, a healthcare assistant
-                  leveraging LangChain, LLaMA 2, and FAISS for contextual
-                  medical insights.{" "}
-                </p>{" "}
-                <p>
-                  {" "}
-                  I'm passionate about building meaningful solutions that lie at
-                  the intersection of AI and software engineering. As the Cloud
-                  Computing Lead at GDSC, I’ve conducted workshops and mentored
-                  peers in cloud-native architecture and scalable ML systems. My
-                  goal is to contribute to open-source AI projects and help
-                  shape technologies that are ethical, accessible, and
-                  impactful.{" "}
-                </p>
+                <p>I am a data engineering professional with experience in ETL development, data integration, workflow automation and analytical databases. At CLIRNET, I develop Python and SQL-based data workflows, reusable data validation frameworks and automated extraction services.</p>
+                <p>Previously at PwC Acceleration Center India, I supported enterprise financial data transformation, reconciliation and audit analytics for PwC Canada engagement teams.</p>
+                <p>My interests include reliable data infrastructure, distributed processing, lakehouse architectures and AI-ready data pipelines. I also built MediNova AI, a retrieval-augmented generation project using LangChain and FAISS.</p>
               </div>
             </section>
 
@@ -140,57 +109,15 @@ export default function AboutPage() {
                 Skills & Expertise
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <SkillCategory
-                  title="Artificial Intelligence"
-                  skills={[
-                    "Machine Learning",
-                    "Deep Learning",
-                    "Reinforcement Learning",
-                    "Computer Vision",
-                    "Natural Language Processing",
-                  ]}
-                />
-                <SkillCategory
-                  title="Distributed Systems"
-                  skills={[
-                    "Cloud Computing",
-                    "Distributed Algorithms",
-                    "Fault Tolerance",
-                    "Scalability",
-                    "Consensus Protocols",
-                  ]}
-                />
-                <SkillCategory
-                  title="Full Stack Development"
-                  skills={[
-                    "React.js",
-                    "Next.js",
-                    "Angular",
-                    "Electron",
-                    "React Native",
-                    "Node.js",
-                    "Express.js",
-                    "MongoDB",
-                    "PostgreSQL",
-                    "GraphQL",
-                    "REST APIs",
-                    "Microservices",
-                    "Go"
-                  ]}
-                />
-                <SkillCategory
-                  title="Programming & Tools"
-                  skills={[
-                    "Python",
-                    "TensorFlow",
-                    "PyTorch",
-                    "Rust",
-                    "Go",
-                    "Kubernetes",
-                    "Docker",
-                  ]}
-                />
+                <SkillCategory title="Data Engineering" skills={["ETL/ELT", "Data Integration", "Data Modeling", "Batch Processing", "Data Quality", "Python", "SQL", "Apache Airflow", "Airbyte", "Alteryx", "KNIME"]} />
+                <SkillCategory title="Databases & Cloud" skills={["ClickHouse", "MySQL", "PostgreSQL", "SQL Server", "AWS"]} />
+                <SkillCategory title="Development & Analytics" skills={["Pandas", "NumPy", "FastAPI", "pytest", "OpenPyXL", "Docker", "Git", "Power BI", "REST APIs", "Parquet", "JSON", "CSV"]} />
+                <SkillCategory title="Currently Learning" skills={["Apache Spark", "Apache Kafka", "Databricks", "Microsoft Fabric"]} />
               </div>
+            </section>
+            <section>
+              <h2 className="text-3xl font-bold mb-6 text-white">Certifications</h2>
+              <SkillCategory title="Professional Credentials" skills={["Alteryx Designer Core Certification", "Becoming an SAP Data Architect", "Databricks Fundamentals Accreditation", "AWS Databricks Platform Architect"]} />
             </section>
           </div>
         </div>

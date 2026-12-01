@@ -13,13 +13,13 @@ import XanBot  from "@/components/xanBot"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Tanmoy Ganguly | Computer Engineer & System Researcher",
-  description: "Exploring the frontiers of computing, algorithms, and artificial intelligence",
+  title: "Tanmoy Ganguly | Data Engineer",
+  description: "Data engineering, ETL pipelines, Python, SQL, analytical databases and cloud data platforms.",
   metadataBase: new URL("https://xanmoy.in"), 
 
   openGraph: {
-    title: "Tanmoy Ganguly | Computer Engineer & System Researcher",
-    description: "Exploring the frontiers of computing, algorithms, and artificial intelligence",
+    title: "Tanmoy Ganguly | Data Engineer",
+    description: "Data engineering, ETL pipelines, Python, SQL, analytical databases and cloud data platforms.",
     url: "https://xanmoy.in",
     siteName: "Tanmoy Ganguly",
     images: [
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Tanmoy Ganguly | Computer Engineer & Full Stack Developer",
-    description: "Exploring the frontiers of computing, algorithms, and artificial intelligence",
+    title: "Tanmoy Ganguly | Data Engineer",
+    description: "Data engineering, ETL pipelines, Python, SQL, analytical databases and cloud data platforms.",
     images: ["/og-image.png"], 
     creator: "@xanmoy",
   },
@@ -67,10 +67,10 @@ export default function RootLayout({
                 "https://twitter.com/xanmoy",
                 "https://www.linkedin.com/in/xanmoy"
               ],
-              "jobTitle": "Computer Engineer & Full Stack Developer",
+              "jobTitle": "Data Engineer",
               "alumniOf": {
                 "@type": "CollegeOrUniversity",
-                "name": "West Bengal University of Technology"
+                "name": "Maulana Abul Kalam Azad University of Technology"
               }
             })
           }}

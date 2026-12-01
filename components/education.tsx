@@ -4,29 +4,10 @@ import { GraduationCap, School, Building2 } from "lucide-react";
 
 const educationData = [
   {
-    title: "Primary Education",
-    location: "Kolkata, India",
-    description:
-      "I completed my secondary education from Gangapuri Primary School, Kolkata, securing 80% in the exams.",
-    year: "2008 - 2019",
-    icon: <School size={20} />,
-    side: "left",
-  },
-  {
-    title: "Higher Secondary Education",
-    location: "Kolkata, India",
-    description:
-      "I completed my higher secondary education from Naktala High School, Kolkata, securing 77% in the board exams.",
-    year: "2019 - 2021",
-    icon: <Building2 size={20} />,
-    side: "right",
-  },
-  {
-    title: "Bachelor Of Technology",
-    location: "Kolkata, India",
-    description:
-      "I'm currently pursuing my B.Tech in Computer Science from West Bengal University of Technology. I'm in my 4th year.",
-    year: "2021 - 2025",
+    title: "B.Tech – Computer Science & Engineering",
+    location: "Maulana Abul Kalam Azad University of Technology",
+    description: "Graduated with a CGPA of 7.87/10.",
+    year: "2021 – 2025",
     icon: <GraduationCap size={20} />,
     side: "left",
   },

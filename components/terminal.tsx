@@ -28,7 +28,7 @@ export function Terminal() {
 
   const commands = {
     help: "Available commands:\n\n• about - Learn about the Xanmoy\n• projects - View current research projects\n• blog - See recent blog posts\n• contact - Get contact information\n• clear - Clear the terminal\n• goto [page] - Navigate to a page\n• ls - List files\n• pwd - Print working directory\n• date - Show current date\n• whoami - Display user \n• cd - Change directory\n• uname - Show system information\n• xanfetch - Display system information",
-    about: "Computer Engineer specializing in algorithms, AI, and distributed systems.",
+    about: "Data engineering professional working with Python, SQL, ETL pipelines and analytical databases.",
     projects:
       "Current research projects include: \n\n• Distributed AI Systems \n• Quantum Computing Algorithms \n• Machine Learning Optimization",
     blog: "Recent blog posts: \n\n• 'Optimizing Neural Networks for Edge Devices' \n• 'The Future of Quantum Computing' \n• 'Distributed Systems in Practice'",

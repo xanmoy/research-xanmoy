@@ -9,8 +9,7 @@ export function Footer() {
           <div className="md:col-span-2">
             <h3 className="text-lg font-semibold text-white mb-4">Xanmoy</h3>
             <p className="max-w-md">
-              Exploring the frontiers of computing, algorithms, and artificial intelligence through rigorous research
-              and innovative applications.
+              Building reliable data pipelines, analytical systems and automated data processing solutions.
             </p>
           </div>
 

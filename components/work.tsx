@@ -12,7 +12,7 @@ export function Work() {
                   <div className="grid md:grid-cols-3 gap-8">
                       <FeaturedCard
                           title="Research"
-                          description="Exploring distributed systems, AI, and quantum computing algorithms."
+                          description="Research in data processing, machine learning and applied computing."
                           icon={<Code className="h-8 w-8" />}
                           href="/research"
                           color="from-indigo-900/20 to-indigo-600/10"
@@ -26,7 +26,7 @@ export function Work() {
                       />
                       <FeaturedCard
                           title="About Me"
-                          description="My background, expertise, and journey in computer science research."
+                          description="My professional experience, data engineering skills and technical journey."
                           icon={<User className="h-8 w-8" />}
                           href="/about"
                           color="from-blue-900/20 to-blue-600/10"
