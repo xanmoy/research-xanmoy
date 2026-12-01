@@ -43,7 +43,7 @@ export default function RootLayout({
           }}
         />
 
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true} disableTransitionOnChange>
           <div className="flex flex-col min-h-screen">
             <Header />
             <div className="flex-grow">{children}</div>
