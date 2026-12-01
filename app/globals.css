@@ -196,3 +196,30 @@ body { background: #101714; color: #e8eee7; }
 .pf-about-experience .pf-experience-row { grid-template-columns:48px 1fr; gap:12px; }
 .pf-about-experience .pf-experience-row > span { grid-column:2; }
 @media(max-width:600px){ .pf-org-logo { width:40px; height:40px; border-radius:9px; } .pf-experience-row { grid-template-columns:44px minmax(0,1fr); } }
+
+/* About: shared editorial layout, no nested timelines or sticky profile cards. */
+.pf-about-intro { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:start; gap:clamp(32px,6vw,80px); padding:84px 0 56px; }
+.pf-about-copy h1 { font-family:inherit; font-size:clamp(38px,5.4vw,70px); line-height:1.08; letter-spacing:-.055em; font-weight:650; margin:23px 0; color:#f0f4ec; }
+.pf-about-copy h1 em { color:#b8e0bd; font-style:normal; font-weight:500; }
+.pf-about-copy p { margin:0 0 18px; }
+.pf-about-portrait { margin:0; border-radius:22px; overflow:hidden; background:#1d2c23; border:1px solid #34443a; align-self:start; }
+.pf-about-portrait img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; }
+.pf-about-portrait figcaption { padding:18px 20px; display:grid; gap:5px; }
+.pf-about-portrait figcaption strong { font-size:18px; color:#eef2eb; font-weight:600; }
+.pf-about-portrait figcaption span { font-size:13px; color:#aab9ad; }
+.pf-about-socials { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:26px; }
+.pf-about-socials a { display:inline-flex; align-items:center; gap:7px; color:#b8d8bd; font-size:14px; }
+.pf-about-socials a:hover { color:#eef2eb; }
+.pf-about .pf-section { padding:40px 0 48px; }
+.pf-degree-icon { width:48px; height:48px; display:grid; place-items:center; color:#b8e0bd; background:#26342c; border-radius:10px; }
+.pf-skill-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.pf-skill-group { padding:24px; background:#1a261e; border:1px solid #34443a; border-radius:18px; }
+.pf-skill-group h3 { font-size:18px; font-weight:600; color:#eef2eb; margin:0 0 16px; }
+.pf-skill-items { display:flex; flex-wrap:wrap; gap:8px; }
+.pf-skill-items span { font-size:12px; padding:6px 11px; border-radius:999px; color:#c7d9c9; background:#26342c; border:1px solid #3b5142; }
+.pf-credential { display:flex; justify-content:space-between; align-items:baseline; gap:16px; border-top:1px solid #34443a; padding:19px 0; }
+.pf-credential h3 { font-size:16px; font-weight:550; color:#eef2eb; }
+.pf-credential span { color:#aab9ad; font-size:13px; }
+.pf-about .pf-experience-row { grid-template-columns:54px minmax(0,1fr) auto; }
+@media(max-width:800px) { .pf-about-intro { grid-template-columns:1fr; gap:30px; padding:50px 0 24px; } .pf-about-portrait { max-width:380px; width:100%; } }
+@media(max-width:600px) { .pf-about .pf-section { padding:32px 0 40px; } .pf-skill-grid { grid-template-columns:1fr; } .pf-skill-group { padding:20px; } .pf-about .pf-experience-row { grid-template-columns:44px minmax(0,1fr); gap:12px; } .pf-degree-icon { width:40px; height:40px; } .pf-credential { flex-direction:column; gap:5px; } .pf-about-portrait { max-width:300px; } }
