@@ -447,3 +447,24 @@ body { background: #101714; color: #e8eee7; }
 .light .pf-end-footer{--footer-accent:#086052;--footer-muted:#9cafa3;color:#365b51}
 .light .pf-theme-thumb{color:#f4f0e8}
 .light .pf-theme-labels,.light .pf-end-copyright{color:#536e64}
+
+/* Animated data pipeline hero */
+.pf-pipeline-hero{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:32px;align-items:center;overflow:visible}
+.pf-hero-copy{min-width:0}
+.pf-pipeline-hero h1{font-size:clamp(40px,5.3vw,76px)}
+.pf-hero-pipeline{--flow-ink:#b8e0bd;--flow-line:#536f5b;--flow-node:#1d3025;--flow-bg:#142019;margin:0;min-width:0;border-radius:24px;border:1px solid #34443a;background:var(--flow-bg);color:var(--flow-ink);padding:18px 12px}
+.pf-pipeline-caption,.pf-hero-pipeline figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;font-size:9px;font-weight:600;letter-spacing:.08em}
+.pf-pipeline-caption span:last-child,.pf-hero-pipeline figcaption span:last-child{opacity:.65;font-weight:400;letter-spacing:0}
+.pf-pipeline-graphic{width:100%;height:auto;display:block;margin:10px 0}
+.pf-flow-wire,.pf-flow-pulse{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-flow-wire{stroke:var(--flow-line)}
+.pf-flow-pulse{stroke:var(--flow-ink);stroke-width:3;stroke-dasharray:10 90;stroke-dashoffset:100;animation:pf-data-flow 3.6s linear infinite}
+.pf-flow-node>rect{fill:var(--flow-node);stroke:var(--flow-line);stroke-width:1}
+.pf-flow-node>text{font-family:inherit;font-size:10px;fill:var(--flow-ink)}
+.pf-flow-status{display:flex;align-items:center;gap:6px}.pf-flow-status i{width:6px;height:6px;border-radius:50%;background:var(--flow-ink);animation:pf-status-pulse 2.4s ease-in-out infinite}
+@keyframes pf-data-flow{to{stroke-dashoffset:0}}
+@keyframes pf-status-pulse{50%{opacity:.4}}
+.light .pf-hero-pipeline{--flow-ink:#086052;--flow-line:#91aea0;--flow-node:#dce5dc;--flow-bg:#f4f0e8;border-color:#b9c8bd}
+@media(max-width:850px){.pf-pipeline-hero{grid-template-columns:1fr;gap:36px}.pf-pipeline-hero h1{font-size:clamp(46px,7.5vw,80px)}.pf-hero-pipeline{width:100%;max-width:560px;justify-self:center}}
+@media(max-width:600px){.pf-pipeline-hero{gap:28px}.pf-hero-pipeline{padding:14px 8px;border-radius:18px}.pf-pipeline-caption,.pf-hero-pipeline figcaption{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.pf-flow-pulse,.pf-flow-status i{animation:none}.pf-flow-pulse{display:none}}

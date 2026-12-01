@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   ...pageMetadata("Tanmoy Ganguly | Data Engineer", defaultDescription, "/"),
   metadataBase: new URL(siteUrl),
   robots: { index:true, follow:true, googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1} },
+  icons: { icon: [{url:"/icon.svg",type:"image/svg+xml",sizes:"any"}] },
   applicationName:"xanmoy",
   authors:[{name:siteName,url:siteUrl}],
   creator:siteName,
