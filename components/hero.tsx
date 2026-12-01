@@ -34,10 +34,10 @@ export function Hero() {
                     Hi, I’m <span className="text-indigo-500">Tanmoy</span>
                 </motion.h1>
                 <h2 className="text-xl md:text-3xl font-medium text-neutral-300 mb-6 max-w-5xl">
-                    A Software Engineer. Focused on intelligent systems, algorithms, and real-world problem solving.
+                    Data Engineer | Python, SQL, ETL & Cloud Data Platforms
                 </h2>
                 <p className="text-base md:text-xl text-neutral-400 max-w-6xl md:max-w-6xl lg:max-w-5xl xl:max-w-4xl mb-10">
-                    Passionate about pushing the boundaries of technology through research in artificial intelligence, software architecture, and computational theory.
+                    I build reliable data pipelines, automated extraction services and analytical data systems, with a focus on data quality and reusable engineering.
                 </p>
             </motion.div>
 
@@ -49,10 +49,10 @@ export function Hero() {
                 transition={{ delay: 0.5 }}
             >
                 <Link
-                    href="/research"
+                    href="/#projects"
                     className="group bg-indigo-600 hover:bg-indigo-700 text-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition"
                 >
-                    Explore My Research
+                    Explore My Projects
                     <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
                 </Link>
 
