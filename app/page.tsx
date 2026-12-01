@@ -25,7 +25,6 @@ export default function Home() {
      <div className="pf-hero-links"><Link className="pf-primary" href="/#projects">Explore my work <ArrowRight size={18}/></Link><Link className="pf-text-link" href="/about">More about me <ArrowUpRight size={16}/></Link></div>
      <div className="pf-hero-decoration" aria-hidden="true"><Database size={34}/><span>data in.</span><span>value out.</span><CheckCircle2 size={22}/></div>
    </section>
-   <TechMarquee />
    <section id="projects" className="pf-section">
      <div className="pf-section-title"><div><span className="pf-kicker">THINGS I’VE BUILT</span><h2>Selected work.</h2></div><Link href="/research" className="pf-text-link">Research <ArrowUpRight size={16}/></Link></div>
      <div className="pf-project-grid">{projects.map(p=><Link key={p.title} href={p.href} className="pf-project" {...(p.href.startsWith("https") ? {target:"_blank", rel:"noopener noreferrer"} : {})}><ProjectVisual kind={p.kind}/><div className="pf-project-info"><div><small>{p.label}</small><h3>{p.title}</h3></div><ArrowUpRight size={22}/></div><p>{p.description}</p><span className="pf-tags">{p.tags}</span></Link>)}</div>
@@ -35,6 +34,7 @@ export default function Home() {
       <div className="pf-section-title"><div><span className="pf-kicker">THE JOURNEY SO FAR</span><h2>Where I’ve worked.</h2></div><Link className="pf-text-link" href="/about">About me <ArrowUpRight size={16}/></Link></div>
       <CorporateExperience/>
    </section>
+   <TechMarquee />
    <section className="pf-section pf-experience"><div className="pf-section-title"><div><span className="pf-kicker">BEYOND THE WORKPLACE</span><h2>Volunteering &amp; community.</h2></div></div><VolunteeringExperience/>
    </section>
    <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">NOTES FROM THE FIELD</span><h2>Things I write.</h2></div><Link className="pf-text-link" href="/blog">All writing <ArrowUpRight size={16}/></Link></div><a className="pf-writing" href="https://www.linkedin.com/pulse/five-data-quality-checks-i-add-every-etl-job-tanmoy-ganguly-ab6bf" target="_blank" rel="noopener noreferrer"><BookOpen size={24}/><div><small>DATA ENGINEERING / LINKEDIN</small><h3>Five Data Quality Checks I Add to Every ETL Job</h3></div><ArrowUpRight size={22}/></a></section>
