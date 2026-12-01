@@ -40,6 +40,7 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
 
                             <h1 className="pf-detail-title">{project.title}</h1>
                             <p className="text-xl text-neutral-300">{project.description}</p>
+                            {project.repository && <a className="pf-primary inline-flex items-center gap-2 mt-5" href={project.repository} target="_blank" rel="noopener noreferrer">View source on GitHub <ExternalLink size={16}/></a>}
                         </div>
 
                         <div className="pf-cover">
