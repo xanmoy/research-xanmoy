@@ -1,22 +1,54 @@
 import { Resend } from "resend"
-const resend = new Resend(process.env.RESEND_API_KEY)
-export async function POST(req: Request) {
- try {
-  const body = await req.json()
-  const {name,email,message}=body ?? {}
-  if(typeof name!=="string"||typeof email!=="string"||typeof message!=="string"||!name.trim()||name.length>254||email.length>254||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!message.trim()||message.length>5000){
-   return Response.json({success:false,error:"Invalid contact details"},{status:400})
-  }
-  const result=await resend.emails.send({
-   from:"JARVIS Assistant <onboarding@resend.dev>",
-   to:["xanmoy.tsx@gmail.com"],
-   subject:"New portfolio message",
-   replyTo:email,
-   text:"Name: "+name+"\nEmail: "+email+"\n\n"+message
-  })
-  if(result.error)return Response.json({success:false,error:"Delivery failed"},{status:502})
-  return Response.json({success:true})
- } catch {
-  return Response.json({success:false,error:"Unable to send message"},{status:500})
- }
+import { resolveMx } from "node:dns/promises"
+import { createHmac } from "node:crypto"
+
+export const runtime = "nodejs"
+const reply=(status:number,error:string)=>Response.json({success:false,error},{status,headers:{"Cache-Control":"no-store"}})
+const hosts=new Set(["www.xanmoy.dev","xanmoy.dev"])
+const origins=new Set(["https://www.xanmoy.dev","https://xanmoy.dev"])
+const blocked=new Set(["example.com","example.org","example.net","test.com","xyz.com","xzy.com","mailinator.com","guerrillamail.com","tempmail.com","10minutemail.com","yopmail.com"])
+const lua=`for i=1,#KEYS do
+ if tonumber(redis.call('GET',KEYS[i]) or '0') >= tonumber(ARGV[i*2-1]) then return 0 end
+end
+for i=1,#KEYS do
+ local n=redis.call('INCR',KEYS[i])
+ if n==1 then redis.call('EXPIRE',KEYS[i],tonumber(ARGV[i*2])) end
+end
+return 1`
+async function limit(keys:string[],limits:number[]){
+ const res=await fetch(process.env.UPSTASH_REDIS_REST_URL!,{method:"POST",headers:{Authorization:"Bearer "+process.env.UPSTASH_REDIS_REST_TOKEN,"Content-Type":"application/json"},body:JSON.stringify(["EVAL",lua,keys.length,...keys,...limits]),cache:"no-store",signal:AbortSignal.timeout(5000)})
+ const data=await res.json()
+ if(!res.ok||data.error||![0,1].includes(data.result))throw Error("Rate limiter unavailable")
+ return data.result===1
+}
+export async function POST(req:Request){
+ try{
+  if(!origins.has(req.headers.get("origin")||""))return reply(403,"Request origin not allowed.")
+  if(!process.env.RESEND_API_KEY||!process.env.TURNSTILE_SECRET_KEY||!process.env.UPSTASH_REDIS_REST_URL||!process.env.UPSTASH_REDIS_REST_TOKEN||!process.env.CONTACT_RATE_SECRET)return reply(503,"Contact form temporarily unavailable. Please use the direct contact links.")
+  if(!req.headers.get("content-type")?.startsWith("application/json"))return reply(415,"Invalid request.")
+  const length=Number(req.headers.get("content-length")||0)
+  if(length>24000)return reply(413,"Message too large.")
+  const reader=req.body?.getReader()
+  if(!reader)return reply(400,"Invalid request.")
+  const chunks:Uint8Array[]=[];let size=0
+  while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>24000){await reader.cancel();return reply(413,"Message too large.")}chunks.push(value)}
+  let body:any
+  try{body=JSON.parse(Buffer.concat(chunks).toString("utf8"))}catch{return reply(400,"Invalid request.")}
+  const {name,email:rawEmail,message,token,website}=body??{}
+  if(typeof name!=="string"||typeof rawEmail!=="string"||typeof message!=="string"||typeof token!=="string"||website!==""||!name.trim()||name.length>120||rawEmail.length>254||!message.trim()||message.length>5000||/[\r\n]/.test(rawEmail)||token.length>2048||!token)return reply(400,"Invalid contact details or verification.")
+  const email=rawEmail.trim().toLowerCase()
+  if(!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(email))return reply(400,"Please enter a valid email address.")
+  const domain=email.split("@")[1]
+  if(blocked.has(domain)||domain.endsWith(".example")||domain.endsWith(".invalid"))return reply(400,"Please use a real, non-disposable email address.")
+  const verified=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:process.env.TURNSTILE_SECRET_KEY,response:token}),signal:AbortSignal.timeout(6000),cache:"no-store"})
+  const check=await verified.json()
+  if(!verified.ok||check.success!==true||!hosts.has(check.hostname)||check.action!=="contact")return reply(403,"Human verification failed. Please try again.")
+  const hash=(s:string)=>createHmac("sha256",process.env.CONTACT_RATE_SECRET!).update(s).digest("hex")
+  const ip=req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()||"unknown"
+  if(!await limit(["contact:v1:ip:"+hash(ip),"contact:v1:email:"+hash(email),"contact:v1:global"],[3,3600,2,86400,20,86400]))return reply(429,"Message limit reached. Please try later or contact me directly.")
+  try{const mx=await resolveMx(domain);if(!mx.some(r=>r.exchange&&r.exchange!=="."))return reply(400,"Email domain cannot receive mail.")}catch(e:any){return reply(e?.code==="ENOTFOUND"||e?.code==="ENODATA"?400:503,"Email domain could not be verified. Please check your address.")}
+  const result=await new Resend(process.env.RESEND_API_KEY).emails.send({from:"JARVIS Assistant <onboarding@resend.dev>",to:["xanmoy.tsx@gmail.com"],subject:"New portfolio message",replyTo:email,text:"Name: "+name.trim()+"\nEmail (unverified ownership): "+email+"\n\n"+message.trim()})
+  if(result.error)return reply(502,"Delivery failed.")
+  return Response.json({success:true},{headers:{"Cache-Control":"no-store"}})
+ }catch{return reply(503,"Contact form temporarily unavailable. Please use the direct contact links.")}
 }
