@@ -1,43 +1,14 @@
-import React from 'react'
-import Link from 'next/link'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { ArrowUpRight, Code2, Github } from "lucide-react"
 
-export function OpenSourceProjects() {
-  return (
-      <div id="projects" className='container pt-6 pb-12 px-6 md:pb-16 max-w-6xl mx-auto'>
-          <h2 className="text-3xl text-center pb-5 font-bold mt-20 mb-8 text-white">
-              Selected Projects
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {projects.map((project, index) => (
-                  <ProjectCard key={project.id} project={project} colorIndex={index} />
-              ))}
-          </div>
-          
-          
-      </div>
-  )
-}
-
-type Project = {
-    id: number
-    title: string
-    authors: string
-    conference: string
-    year: string
-    abstract: string
-    link?: string
-    tags?: string[]
-}
-
-const projects: Project[] = [
-    { id: 10, title: "DataBridge – Modular ETL Framework", authors: "Tanmoy Ganguly", conference: "Data Engineering", year: "2026", abstract: "A modular Python ETL framework for database extraction, transformation, data enrichment and validation, with execution monitoring and automated tests. An open-source edition is in development.", link: "https://github.com/databridge-labs/docs", tags: ["Python", "SQL", "ETL", "Data Quality", "pytest"] },
-    { id: 11, title: "Enterprise Data Extraction Portal", authors: "Tanmoy Ganguly", conference: "Professional Project · Internal", year: "2026", abstract: "An API-driven platform for on-demand bulk analytical data exports, with automated validation, compressed file generation and execution monitoring. Internal source code and data are not public.", tags: ["Python", "ClickHouse", "FastAPI", "Streamlit"] },
-    { id: 12, title: "MediNova AI", authors: "Tanmoy Ganguly", conference: "AI & Data Retrieval", year: "2025", abstract: "A document-grounded medical information prototype with Llama 2 7B, FAISS retrieval and a Chainlit interface.", tags: ["Python", "LangChain", "FAISS", "Llama 2", "Chainlit"], link: "https://github.com/xanmoy/medinova" },
-    { id: 13, title: "NearKart", authors: "Tanmoy Ganguly and Team", conference: "Academic Research", year: "2025", abstract: "An academic e-commerce personalization project incorporating ETL workflows, data validation and cloud deployment.", tags: ["Python", "Apache Airflow", "Pandas", "Docker", "AWS"], link: "/research" },
+type Project = {id:number;title:string;authors:string;conference:string;year:string;abstract:string;link?:string;tags?:string[];image?:string;status?:string;detail?:string}
+const featured:Project[]=[
+ {id:10,title:"DataBridge",authors:"Tanmoy Ganguly",conference:"DATA ENGINEERING",year:"2026",status:"In development",abstract:"An independent open-source data integration framework in early development. Designed around configuration-driven pipelines, reusable connectors, Arrow batches, transformations and explicit data quality gates.",image:"/projects/databridge.svg",link:"https://github.com/databridge-labs/docs",detail:"/projects/databridge",tags:["Python","Polars","Apache Arrow","YAML","Pydantic","Typer"]},
+ {id:12,title:"MediNova AI",authors:"Tanmoy Ganguly",conference:"APPLIED AI / RAG",year:"2025",status:"Open source",abstract:"A document-grounded medical information prototype using Llama 2 7B, FAISS retrieval, Sentence Transformers and a Chainlit conversational interface.",image:"/projects/medinova-architecture.svg",link:"https://github.com/xanmoy/medinova",detail:"/research/medinova-ai",tags:["Python","LangChain","FAISS","Llama 2","Chainlit"]},
+ {id:11,title:"Enterprise Data Extraction Portal",authors:"Tanmoy Ganguly",conference:"DATA ENGINEERING / PROFESSIONAL",year:"2026",status:"Internal project",abstract:"An internal platform for on-demand bulk analytical data exports with tenant and date filters, validation and compressed file delivery. Source code and employer data are not public.",image:"/projects/portal.svg",tags:["ClickHouse","Python","FastAPI","Streamlit"]},
+ {id:13,title:"NearKart",authors:"Tanmoy Ganguly and Team",conference:"PUBLISHED ACADEMIC RESEARCH",year:"2025",status:"Published research",abstract:"AI-powered shopping and decision support research covering data acquisition, ETL preprocessing, relational and document storage, and personalized recommendations.",image:"/projects/nearkart.svg",detail:"/research/nearkart",link:"https://ijsrst.com/IJSRST25121440",tags:["Python","PostgreSQL","MongoDB","Scikit-learn","Selenium"]}
+]
+const archive:Project[]=[
     {
         id: 1,
         title: "WhatsApp Desktop for Linux",
@@ -137,81 +108,10 @@ const projects: Project[] = [
         link: "https://github.com/xanmoy/drawflow.git",
         tags: ["Next.js", "Convex", "Kinde.r", "Flowcharts", "Web Development"]
     },
-];
-
-
-const covers: Record<number, string> = {10:"/projects/databridge.svg",11:"/projects/portal.svg",12:"/projects/medinova.svg",13:"/projects/nearkart.svg"};
-
-const ProjectCard = ({ project, colorIndex }: { project: any; colorIndex: number }) => {
-    const gradientColors = [
-        "from-blue-900/20 to-blue-600/10",
-        "from-purple-900/20 to-purple-600/10",
-        "from-indigo-900/20 to-indigo-600/10",
-        "from-cyan-900/20 to-cyan-600/10",
-        "from-pink-900/20 to-pink-600/10",
-        "from-emerald-900/20 to-emerald-600/10",
-        "from-rose-900/20 to-rose-600/10",
-        "from-sky-900/20 to-sky-600/10",
-        "from-violet-900/20 to-violet-600/10",
-        "from-fuchsia-900/20 to-fuchsia-600/10",
-        "from-teal-900/20 to-teal-600/10",
-        "from-lime-900/20 to-lime-600/10",
-        "from-amber-900/20 to-amber-600/10",
-        "from-orange-900/20 to-orange-600/10",
-    ];
-
-    const gradient = gradientColors[colorIndex % gradientColors.length];
-
-    return (
-        <Card className={`bg-gradient-to-br ${gradient} border border-neutral-800 hover:border-indigo-500/50 transition-all duration-300 rounded-2xl shadow-lg hover:shadow-indigo-900/10`}>
-            {covers[project.id] ? <div className="pf-cover"><img src={covers[project.id]} alt="" width={1200} height={720}/></div> : <div className="pf-cover pf-code-cover"><span>SOFTWARE PROJECT · {project.year}</span><strong>{project.title}</strong></div>}
-            <CardHeader className="space-y-2">
-                <div className="flex justify-between items-start">
-                    <CardTitle className="text-white text-lg font-semibold tracking-tight">
-                        {project.title}
-                    </CardTitle>
-                    <Badge className="bg-indigo-900/50 text-indigo-300 hover:bg-indigo-800/60 transition">
-                        {project.year}
-                    </Badge>
-                </div>
-                <CardDescription className="text-sm text-neutral-400">
-                    {project.authors}
-                </CardDescription>
-                <CardDescription className="text-sm text-indigo-400 font-medium">
-                    {project.conference}
-                </CardDescription>
-            </CardHeader>
-
-            <CardContent className="mt-2">
-                <p className="text-neutral-200 text-sm leading-relaxed">
-                    {project.abstract}
-                </p>
-
-                {project.tags && project.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-4">
-                        {project.tags.map((tag, index) => (
-                            <span
-                                key={index}
-                                className="text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-white"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                )}
-            </CardContent>
-
-            {project.link && <CardFooter className="pt-4">
-                <Button
-                    variant="outline"
-                    className="border-indigo-600/50 text-indigo-300 hover:bg-indigo-950 hover:text-indigo-200 transition"
-                    asChild
-                >
-                    <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                        View Project
-                    </Link>
-                </Button>
-            </CardFooter>}
-        </Card>
-    );
-};
+]
+function ProjectCard({project:p}:{project:Project}){
+ return <article className="pf-catalog-card">
+ {p.image?<div className="pf-cover"><img src={p.image} alt="" width={1200} height={720} loading="lazy"/></div>:<div className="pf-archive-art"><Code2 size={30}/><span>SOFTWARE PROJECT / {p.year}</span></div>}
+ <div className="pf-catalog-copy"><span className="pf-kicker">{p.conference} · {p.year}</span><h3>{p.title}</h3>{p.status&&<span className="pf-catalog-status">{p.status}</span>}<p>{p.abstract}</p><div className="pf-catalog-tags">{p.tags?.map(tag=><span key={tag}>{tag}</span>)}</div><div className="pf-catalog-links">{p.detail&&<Link href={p.detail} className="pf-text-link">Case study <ArrowUpRight size={16}/></Link>}{p.link&&<a href={p.link} target="_blank" rel="noopener noreferrer" className="pf-text-link">{p.id===10?"Documentation":p.id===13?"Publication":p.link.includes("github.com")?"GitHub":"Website"} <ArrowUpRight size={16}/></a>}</div></div></article>
+}
+export function OpenSourceProjects(){return <><section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">SELECTED ENGINEERING WORK</span><h2>Featured projects.</h2></div><a className="pf-text-link" href="https://github.com/xanmoy" target="_blank" rel="noopener noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={16}/></a></div><div className="pf-project-grid">{featured.map(p=><ProjectCard key={p.id} project={p}/>)}</div></section><section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">EARLIER WORK</span><h2>Software archive.</h2></div></div><div className="pf-project-grid pf-catalog-archive">{archive.map(p=><ProjectCard key={p.id} project={p}/>)}</div></section></>}

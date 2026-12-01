@@ -4,7 +4,7 @@ import { TechMarquee } from "@/components/tech-marquee"
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Database, CheckCircle2, Layers3, Workflow, FileCode2, Terminal, BookOpen } from "lucide-react"
 
 const projects = [
-  { title: "DataBridge", label: "01 / OPEN SOURCE IN DEVELOPMENT", description: "A modular toolkit for building repeatable data extraction, transformation and validation workflows.", href: "https://github.com/databridge-labs/docs", kind: "bridge", tags: "Python · ETL · Data quality" },
+  { title: "DataBridge", label: "01 / OPEN SOURCE IN DEVELOPMENT", description: "A modular toolkit for building repeatable data extraction, transformation and validation workflows.", href: "/projects/databridge", kind: "bridge", tags: "Python · ETL · Data quality" },
   { title: "Data Extraction Portal", label: "02 / PROFESSIONAL PROJECT", description: "An internal platform that makes bulk analytical data exports accessible through a simple interface.", href: "/about", kind: "portal", tags: "ClickHouse · FastAPI · Streamlit" },
   { title: "NearKart", label: "03 / PUBLISHED RESEARCH", description: "Exploring personalization and decision support through data pipelines and cloud infrastructure.", href: "/research/nearkart", kind: "research", tags: "Airflow · Python · AWS" },
   { title: "MediNova AI", label: "04 / APPLIED AI", description: "A document-grounded medical information prototype using Llama 2, FAISS retrieval and a Chainlit chat interface.", href: "/research/medinova-ai", kind: "retrieval", tags: "RAG · Llama 2 · FAISS · Chainlit" },
@@ -26,7 +26,7 @@ export default function Home() {
      <div className="pf-hero-decoration" aria-hidden="true"><Database size={34}/><span>data in.</span><span>value out.</span><CheckCircle2 size={22}/></div>
    </section>
    <section id="projects" className="pf-section">
-     <div className="pf-section-title"><div><span className="pf-kicker">THINGS I’VE BUILT</span><h2>Selected work.</h2></div><Link href="/research" className="pf-text-link">Research <ArrowUpRight size={16}/></Link></div>
+     <div className="pf-section-title"><div><span className="pf-kicker">THINGS I’VE BUILT</span><h2>Selected work.</h2></div><Link href="/projects" className="pf-text-link">All projects <ArrowUpRight size={16}/></Link></div>
      <div className="pf-project-grid">{projects.map(p=><Link key={p.title} href={p.href} className="pf-project" {...(p.href.startsWith("https") ? {target:"_blank", rel:"noopener noreferrer"} : {})}><ProjectVisual kind={p.kind}/><div className="pf-project-info"><div><small>{p.label}</small><h3>{p.title}</h3></div><ArrowUpRight size={22}/></div><p>{p.description}</p><span className="pf-tags">{p.tags}</span></Link>)}</div>
      <Link className="pf-text-link pf-all-work" href="/projects">More projects <ArrowUpRight size={16}/></Link>
    </section>
