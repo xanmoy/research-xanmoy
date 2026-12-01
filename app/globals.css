@@ -311,3 +311,17 @@ body { background: #101714; color: #e8eee7; }
 .pf-floating-shell:active{transform:scale(.96)}
 @media(max-width:600px){.pf-floating-shell{right:calc(18px + env(safe-area-inset-right, 0px));bottom:calc(64px + env(safe-area-inset-bottom, 0px));width:52px;height:52px;border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.pf-floating-shell{transition:none}}
+
+/* Continuous monochrome technology marquee */
+.pf-tech-strip{margin:0 0 22px;padding:0 0 8px;min-width:0}
+.pf-tech-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.pf-tech-heading button{color:#aab9ad;display:grid;place-items:center;width:28px;height:28px;border:1px solid #34443a;border-radius:8px}
+.pf-tech-viewport{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
+.pf-tech-track{display:flex;width:max-content;animation:pf-tech-scroll 65s linear infinite;will-change:transform}
+.pf-tech-group{display:flex;align-items:center;gap:36px;padding-right:36px;flex-shrink:0}
+.pf-tech-item{display:flex;align-items:center;gap:10px;color:#b8d8bd;white-space:nowrap;font-size:14px;font-weight:550;opacity:.85}
+.pf-tech-item img{width:28px;height:28px;object-fit:contain;filter:grayscale(1) brightness(0) invert(85%) sepia(15%) saturate(350%) hue-rotate(74deg);flex-shrink:0}
+.pf-tech-track.is-paused,.pf-tech-viewport:hover .pf-tech-track{animation-play-state:paused}
+@keyframes pf-tech-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.pf-home:has(.pf-tech-strip) .pf-hero{padding-bottom:24px}.pf-tech-strip{margin-bottom:10px}.pf-tech-heading{margin-bottom:12px}.pf-tech-group{gap:26px;padding-right:26px}.pf-tech-item{font-size:12px}.pf-tech-item img{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.pf-tech-track{animation:none;will-change:auto}.pf-tech-viewport{overflow-x:auto;mask-image:none}.pf-tech-group[aria-hidden=true]{display:none}}

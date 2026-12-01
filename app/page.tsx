@@ -1,5 +1,6 @@
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 import Link from "next/link"
+import { TechMarquee } from "@/components/tech-marquee"
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Database, CheckCircle2, Layers3, Workflow, FileCode2, Terminal, BookOpen } from "lucide-react"
 
 const projects = [
@@ -24,6 +25,7 @@ export default function Home() {
      <div className="pf-hero-links"><Link className="pf-primary" href="/#projects">Explore my work <ArrowRight size={18}/></Link><Link className="pf-text-link" href="/about">More about me <ArrowUpRight size={16}/></Link></div>
      <div className="pf-hero-decoration" aria-hidden="true"><Database size={34}/><span>data in.</span><span>value out.</span><CheckCircle2 size={22}/></div>
    </section>
+   <TechMarquee />
    <section id="projects" className="pf-section">
      <div className="pf-section-title"><div><span className="pf-kicker">THINGS I’VE BUILT</span><h2>Selected work.</h2></div><Link href="/research" className="pf-text-link">Research <ArrowUpRight size={16}/></Link></div>
      <div className="pf-project-grid">{projects.map(p=><Link key={p.title} href={p.href} className="pf-project" {...(p.href.startsWith("https") ? {target:"_blank", rel:"noopener noreferrer"} : {})}><ProjectVisual kind={p.kind}/><div className="pf-project-info"><div><small>{p.label}</small><h3>{p.title}</h3></div><ArrowUpRight size={22}/></div><p>{p.description}</p><span className="pf-tags">{p.tags}</span></Link>)}</div>
