@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Github, Linkedin, Mail, Twitter } from "lucide-react";
 import Education from "@/components/education";
 import Exprience from "@/components/exprience";
+import { VolunteeringExperience } from "@/components/experience-list";
 import { motion } from "framer-motion";
 
 export default function AboutPage() {
@@ -17,8 +18,8 @@ export default function AboutPage() {
               <div className="bg-card border border-gray-800 rounded-lg overflow-hidden">
                 <div className="aspect-square overflow-hidden bg-gray-800">
                   <img
-                    src="https://res.cloudinary.com/dg6vdv82c/image/upload/v1743506029/WhatsApp_Image_2025-03-22_at_14.55.44_wuv7h1.jpg"
-                    alt="Researcher Profile"
+                    src="/profile.webp"
+                    alt="Tanmoy Ganguly"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -103,6 +104,7 @@ export default function AboutPage() {
                 <Exprience />
               </div>
             </section>
+            <section><h2 className="text-3xl font-bold mb-6 text-white">Volunteering &amp; Community</h2><VolunteeringExperience /></section>
 
             <section>
               <h2 className="text-3xl font-bold mb-6 text-white">

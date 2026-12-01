@@ -1,3 +1,4 @@
+import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 import Link from "next/link"
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Database, CheckCircle2, Layers3, Workflow, FileCode2, Terminal, BookOpen } from "lucide-react"
 
@@ -30,11 +31,11 @@ export default function Home() {
    </section>
    <section className="pf-section pf-experience">
       <div className="pf-section-title"><div><span className="pf-kicker">THE JOURNEY SO FAR</span><h2>Where I’ve worked.</h2></div><Link className="pf-text-link" href="/about">About me <ArrowUpRight size={16}/></Link></div>
-      <div className="pf-experience-row"><div className="pf-company-icon">C</div><div><h3>CLIRNET</h3><p>MIS Executive · Data engineering & analytics</p><p>ETL workflows, analytical data systems, validation and automated extraction services.</p></div><span>2026 — Present</span></div>
-      <div className="pf-experience-row"><div className="pf-company-icon pf-pwc">PwC</div><div><h3>PwC Acceleration Center India</h3><p>Digital Assurance & Transparency Associate</p><p>Financial data transformation, reconciliation and audit automation.</p></div><span>2025 — 2026</span></div>
-      <div className="pf-experience-row"><div className="pf-company-icon pf-gdg">GDG</div><div><h3>Google Developer Groups on Campus</h3><p>Cloud Computing Lead</p></div><span>2024 — 2025</span></div>
+      <CorporateExperience/>
+   </section>
+   <section className="pf-section pf-experience"><div className="pf-section-title"><div><span className="pf-kicker">BEYOND THE WORKPLACE</span><h2>Volunteering &amp; community.</h2></div></div><VolunteeringExperience/>
    </section>
    <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">NOTES FROM THE FIELD</span><h2>Things I write.</h2></div><Link className="pf-text-link" href="/blog">All writing <ArrowUpRight size={16}/></Link></div><a className="pf-writing" href="https://www.linkedin.com/pulse/five-data-quality-checks-i-add-every-etl-job-tanmoy-ganguly-ab6bf" target="_blank" rel="noopener noreferrer"><BookOpen size={24}/><div><small>DATA ENGINEERING / LINKEDIN</small><h3>Five Data Quality Checks I Add to Every ETL Job</h3></div><ArrowUpRight size={22}/></a></section>
-   <section className="pf-contact"><span className="pf-kicker">LET’S CONNECT</span><h2>Have something in mind?</h2><p>I’d love to talk about data, engineering, and interesting ideas.</p><Link href="/contact" className="pf-primary">Say hello <ArrowUpRight size={18}/></Link><div className="pf-socials"><a href="https://github.com/xanmoy" aria-label="GitHub"><Github size={20}/></a><a href="https://linkedin.com/in/xanmoy" aria-label="LinkedIn"><Linkedin size={20}/></a><Link href="/terminal" aria-label="Terminal"><Terminal size={20}/></Link></div></section>
+   <section className="pf-contact"><span className="pf-kicker">LET’S CONNECT</span><h2>Have something in mind?</h2><p>I’d love to talk about data, engineering, and interesting ideas.</p><Link href="/contact" className="pf-primary">Say hi</Link><div className="pf-socials"><a href="https://github.com/xanmoy" aria-label="GitHub"><Github size={20}/></a><a href="https://linkedin.com/in/xanmoy" aria-label="LinkedIn"><Linkedin size={20}/></a><Link href="/terminal" aria-label="Terminal"><Terminal size={20}/></Link></div></section>
  </main>
 }
