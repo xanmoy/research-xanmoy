@@ -1,22 +1,22 @@
-import { Resend } from 'resend'
-
+import { Resend } from "resend"
 const resend = new Resend(process.env.RESEND_API_KEY)
-
 export async function POST(req: Request) {
-    const { name, email, message } = await req.json()
-
-    try {
-        const data = await resend.emails.send({
-            from: 'JARVIS Assistant <onboarding@resend.dev>',
-            to: ['xanmoy.tsx@gmail.com'],
-            subject: `Sir, You have a New message from ${name}`,
-            html: `<p><strong>Name:</strong> ${name}</p>
-             <p><strong>Email:</strong> ${email}</p>
-             <p><strong>Message:</strong> ${message}</p>`,
-        })
-
-        return new Response(JSON.stringify({ success: true, data }), { status: 200 })
-    } catch (error) {
-        return new Response(JSON.stringify({ success: false, error }), { status: 500 })
-    }
+ try {
+  const body = await req.json()
+  const {name,email,message}=body ?? {}
+  if(typeof name!=="string"||typeof email!=="string"||typeof message!=="string"||!name.trim()||name.length>254||email.length>254||! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!message.trim()||message.length>5000){
+   return Response.json({success:false,error:"Invalid contact details"},{status:400})
+  }
+  const result=await resend.emails.send({
+   from:"JARVIS Assistant <onboarding@resend.dev>",
+   to:["xanmoy.tsx@gmail.com"],
+   subject:"New portfolio message",
+   replyTo:email,
+   text:"Name: "+name+"\nEmail: "+email+"\n\n"+message
+  })
+  if(result.error)return Response.json({success:false,error:"Delivery failed"},{status:502})
+  return Response.json({success:true})
+ } catch {
+  return Response.json({success:false,error:"Unable to send message"},{status:500})
+ }
 }
