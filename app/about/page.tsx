@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 
 const skills = [
-  {title:"Data engineering",items:["ETL/ELT", "Data Integration", "Data Modeling", "Batch Processing", "Data Quality", "Python", "SQL", "Apache Airflow", "Airbyte", "Alteryx", "KNIME"]},
+  {title:"Data engineering",items:["ETL/ELT", "Data Integration", "Data Modeling", "Batch Processing", "Data Quality", "Python", "Java", "SQL", "Apache Airflow", "Airbyte", "Alteryx", "KNIME"]},
   {title:"Databases & cloud",items:["ClickHouse", "MySQL", "PostgreSQL", "SQL Server", "AWS"]},
   {title:"Development & analytics",items:["Pandas", "NumPy", "FastAPI", "pytest", "OpenPyXL", "Docker", "Git", "Power BI", "REST APIs", "Parquet", "JSON", "CSV"]},
   {title:"Currently learning",items:["Apache Spark", "Apache Kafka", "Databricks", "Microsoft Fabric"]},
