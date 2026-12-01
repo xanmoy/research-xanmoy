@@ -95,11 +95,15 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
                                                 <p className="text-sm text-indigo-400 mb-2">
                                                     {publication.conference}, {publication.year}
                                                 </p>
+                                                {publication.published && <p className="text-sm text-neutral-400 mb-2">Published {publication.published}</p>}
+                                                {publication.doi && <p className="text-sm text-neutral-400 mb-3 break-all">DOI: <a href={"https://doi.org/"+publication.doi} target="_blank" rel="noopener noreferrer">{publication.doi}</a></p>}
                                                 <Link
                                                     href={publication.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
                                                     className="text-xs inline-flex items-center text-neutral-300 hover:text-indigo-400"
                                                 >
-                                                    View Publication
+                                                    Read Official Publication
                                                     <ExternalLink className="ml-1 h-3 w-3" />
                                                 </Link>
                                             </div>

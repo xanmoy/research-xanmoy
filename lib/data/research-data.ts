@@ -34,6 +34,19 @@ export type Publication = {
     year: string
     link: string
     abstract?: string
+    doi?: string
+    published?: string
+}
+
+export const nearKartPublication: Publication = {
+    "title": "AI-Powered Personalization and Decision Support in E-Commerce : The Near kart Platform",
+    "authors": "Sohom Mukherjee, Debobrata Pal, Prity Mahato, Smaranika Mondal, Tanmoy Ganguly, Ms. Madhusmita Mishra, Mr. Amrut Ranjan Jena",
+    "conference": "International Journal of Scientific Research in Science and Technology (IJSRST), Volume 12, Issue 14, pp. 424–432",
+    "year": "2025",
+    "published": "16 May 2025",
+    "doi": "10.32628/IJSRST25121440",
+    "link": "https://ijsrst.com/IJSRST25121440",
+    "abstract": "NearKart combines product data from e-commerce platforms with recommendation techniques and semantic analysis to support personalized shopping and product comparison."
 }
 
 export const researchProjects: ResearchProject[] = [
@@ -41,7 +54,7 @@ export const researchProjects: ResearchProject[] = [
         id: "nearkart",
         slug: "nearkart",
         title: "AI-Powered Personalization and Decision Support in E-Commerce: The NearKart Platform",
-        description: "Published academic capstone research on e-commerce personalization, ETL workflows, data validation and cloud deployment.",
+        description: "Published academic research on AI-powered shopping, product data aggregation, ETL and personalized recommendations.",
         image: "/projects/nearkart.svg",
         tags: ["Data Engineering", "Apache Airflow", "Python", "Machine Learning", "AWS"],
         content: [
@@ -49,9 +62,12 @@ export const researchProjects: ResearchProject[] = [
             { type: "paragraph", content: "NearKart is an academic e-commerce personalization and decision support project. My work included ETL and data validation workflows using Apache Airflow, Python, Pandas and Scikit-learn." },
             { type: "heading", content: "Infrastructure and Monitoring" },
             { type: "paragraph", content: "The project included Docker, Kubernetes and AWS deployment, with Prometheus and Grafana for monitoring." },
+            { type: "heading", content: "Research Methodology and Findings" },
+            { type: "paragraph", content: "The published study describes web scraping with Selenium and BeautifulSoup, ETL preprocessing, PostgreSQL and MongoDB storage, and recommendation models developed with Python, Pandas, NumPy and Scikit-learn. Results include sample relational data, product similarity analysis and recommendation outputs." },
             { type: "heading", content: "Publication" },
-            { type: "paragraph", content: "International Journal of Scientific Research in Science and Technology (IJSRST), Vol. 12, Issue 14, pp. 424–432, May–June 2025. DOI identifier: IJSRST25121440." }
+            { type: "paragraph", content: "International Journal of Scientific Research in Science and Technology (IJSRST), Vol. 12, Issue 14, pp. 424–432, May–June 2025. Published 16 May 2025. DOI: 10.32628/IJSRST25121440." }
         ],
+        publications: [nearKartPublication],
         relatedProjects: ["medinova"]
     },
     {
