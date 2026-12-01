@@ -1,3 +1,4 @@
+import { pageMetadata, jsonLd, siteUrl, personId } from "@/lib/seo"
 import Link from "next/link"
 import { notFound, permanentRedirect } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
@@ -5,6 +6,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowLeft, ExternalLink, FileText, Users } from "lucide-react"
 import { getRelatedResearchProjects, getResearchProjectBySlug } from "@/lib/data/research-data"
+
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
+ const {slug}=await params
+ if(slug==="medinova-ai") return {robots:{index:false,follow:true},alternates:{canonical:"/projects/medinova-ai"}}
+ const item=getResearchProjectBySlug(slug)
+ if(!item)return {title:"Not found",robots:{index:false,follow:false}}
+ return pageMetadata(item.title,item.description,"/research/"+slug,"article")
+}
 
 export default async function ResearchProjectPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
@@ -19,6 +28,7 @@ export default async function ResearchProjectPage({ params }: { params: Promise<
 
     return (
         <main className="pf-home pf-subpage">
+            {project.slug==="nearkart" && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"ScholarlyArticle",headline:project.title,description:project.description,url:siteUrl+"/research/nearkart",datePublished:"2025-05-16",identifier:"https://doi.org/10.32628/IJSRST25121440",sameAs:"https://ijsrst.com/IJSRST25121440",author:["Sohom Mukherjee","Debobrata Pal","Prity Mahato","Smaranika Mondal","Tanmoy Ganguly","Madhusmita Mishra","Amrut Ranjan Jena"].map(name=>({"@type":"Person",name,...(name==="Tanmoy Ganguly"?{"@id":personId}:{})})),isPartOf:{"@type":"PublicationIssue",issueNumber:"14",isPartOf:{"@type":"PublicationVolume",volumeNumber:"12",isPartOf:{"@type":"Periodical",name:"International Journal of Scientific Research in Science and Technology",issn:["2395-6011","2395-602X"]}}},pageStart:"424",pageEnd:"432"})}}/>}
             <div className="pf-detail">
                 <Link
                     href="/research"

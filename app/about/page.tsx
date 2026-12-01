@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo"
+export const metadata = pageMetadata("About", "Learn about Tanmoy Ganguly’s data engineering experience, education, technical skills, certifications and community work in Kolkata.", "/about")
 import Link from "next/link"
 import { Github, Linkedin, Mail, Twitter } from "lucide-react"
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"

@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo"
+export const metadata = pageMetadata("Tanmoy Ganguly | Data Engineer", "Data engineering portfolio of Tanmoy Ganguly: reliable ETL pipelines, Python, SQL, ClickHouse, data integration, projects and technical writing.", "/")
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 import Link from "next/link"
 import { TechMarquee } from "@/components/tech-marquee"

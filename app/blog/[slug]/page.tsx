@@ -1,3 +1,4 @@
+import { pageMetadata, jsonLd, siteUrl, personId } from "@/lib/seo"
 import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
@@ -5,6 +6,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react"
 import { getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/data/blog-data"
+
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
+ const {slug}=await params
+ 
+ const item=getBlogPostBySlug(slug)
+ if(!item)return {title:"Not found",robots:{index:false,follow:false}}
+ return pageMetadata(item.title,item.excerpt,"/blog/"+slug,"article")
+}
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
@@ -20,6 +29,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     return (
         <main className="pf-home pf-blog">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({"@context":"https://schema.org","@type":"BlogPosting",headline:post.title,description:post.excerpt,url:siteUrl+"/blog/"+post.slug,author:{"@id":personId},publisher:{"@id":personId},mainEntityOfPage:siteUrl+"/blog/"+post.slug,image:new URL(post.coverImage,siteUrl).href,...(Number.isNaN(Date.parse(post.date))?{}:{datePublished:new Date(post.date).toISOString()})})}}/>
             <div className="pf-detail pf-article-detail">
                 <Link
                     href="/blog"

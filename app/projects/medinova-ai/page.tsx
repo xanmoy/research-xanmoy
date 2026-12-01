@@ -1,10 +1,10 @@
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 import { medinovaProject as project } from "@/lib/data/medinova-data"
 
-export const metadata: Metadata = {title:"MediNova AI | Projects",description:project.description,alternates:{canonical:"/projects/medinova-ai"}}
-
+export const metadata = pageMetadata("MediNova AI – Llama 2 RAG Project", "Technical case study of MediNova AI, a document-grounded question-answering prototype using Python, LangChain, Llama 2, FAISS and Chainlit.", "/projects/medinova-ai")
 export default function MediNovaPage(){
  return <main className="pf-home pf-subpage"><div className="pf-detail">
  <Link href="/projects" className="pf-project-nav-back"><ArrowLeft size={16}/> All projects</Link>

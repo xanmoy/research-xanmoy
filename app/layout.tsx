@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { pageMetadata, defaultDescription, siteUrl, siteName, personId, jsonLd } from "@/lib/seo"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -12,38 +13,14 @@ import './globals.css'
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Tanmoy Ganguly | Data Engineer",
-  description: "Data engineering, reliable pipelines, research and open-source projects. Explore my work and technical writing.",
-  metadataBase: new URL("https://www.xanmoy.dev"), 
-
-  openGraph: {
-    title: "Tanmoy Ganguly | Data Engineer",
-    description: "Data engineering, reliable pipelines, research and open-source projects. Explore my work and technical writing.",
-    url: "https://www.xanmoy.dev",
-    siteName: "Tanmoy Ganguly",
-    images: [
-      {
-        url: "/api/social-card?v=2", 
-        width: 1200,
-        height: 630,
-        alt: "xanmoy — I build with data",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Tanmoy Ganguly | Data Engineer",
-    description: "Data engineering, reliable pipelines, research and open-source projects. Explore my work and technical writing.",
-    images: ["/api/social-card?v=2"], 
-    creator: "@xanmoy",
-  },
+  ...pageMetadata("Tanmoy Ganguly | Data Engineer", defaultDescription, "/"),
+  metadataBase: new URL(siteUrl),
+  robots: { index:true, follow:true, googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1} },
+  applicationName:"xanmoy",
+  authors:[{name:siteName,url:siteUrl}],
+  creator:siteName,
+  publisher:siteName
 }
-
-
-
 
 export default function RootLayout({
   children,
@@ -51,26 +28,17 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <body className={`${inter.className} min-h-screen bg-background text-foreground`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Tanmoy Ganguly",
-              "url": "https://www.xanmoy.dev",
-              "sameAs": [
-                "https://github.com/xanmoy",
-                "https://twitter.com/xanmoy",
-                "https://www.linkedin.com/in/xanmoy"
-              ],
-              "jobTitle": "Data Engineer",
-              "alumniOf": {
-                "@type": "CollegeOrUniversity",
-                "name": "Maulana Abul Kalam Azad University of Technology"
-              }
+            __html: jsonLd({
+              "@context":"https://schema.org",
+              "@graph":[
+                {"@type":"Person","@id":personId,name:siteName,url:siteUrl,alternateName:"xanmoy",jobTitle:"Data engineering professional",description:defaultDescription,sameAs:["https://github.com/xanmoy","https://www.linkedin.com/in/xanmoy","https://twitter.com/xanmoy"],alumniOf:{"@type":"CollegeOrUniversity",name:"Maulana Abul Kalam Azad University of Technology"},knowsAbout:["Data engineering","ETL","Python","SQL","Data integration","Data quality","ClickHouse","Analytical databases"],image:"https://res.cloudinary.com/ccxvo8lk/image/upload/v1796126130/IMG_20261201_161819_231.jpg"},
+                {"@type":"WebSite","@id":siteUrl+"/#website",url:siteUrl,name:"xanmoy",alternateName:siteName,description:defaultDescription,publisher:{"@id":personId},inLanguage:"en"}
+              ]
             })
           }}
         />

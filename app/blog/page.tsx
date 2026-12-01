@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo"
+export const metadata = pageMetadata("Technical Writing & Publications", "Articles on data engineering, ETL data quality, applied computing and academic publications by Tanmoy Ganguly.", "/blog")
 import Link from "next/link"
 import { ArrowUpRight, BookOpen } from "lucide-react"
 import { blogPosts } from "@/lib/data/blog-data"
