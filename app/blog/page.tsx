@@ -1,131 +1,27 @@
-"use client"
 import Link from "next/link"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Calendar, Clock } from "lucide-react"
+import { ArrowUpRight, BookOpen } from "lucide-react"
 import { blogPosts } from "@/lib/data/blog-data"
-import { motion } from "framer-motion"
 
-export default function BlogPage() {
-  return (
-    <main className="pf-home pf-subpage">
-      <div className="pf-research-inner">
-        <div className="pf-subhero">
-          <motion.h1
-            className="pf-subtitle"
-            initial={{ opacity: 0, y: 100 }}
-            animate={{ opacity: 1, y: 0 }}
-            
-          >
-            Writing.<br/><em>Learning out loud.</em>
-          </motion.h1>
-          {/* <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white">Blog & Publications</h1> */}
-          <p className="pf-subintro">
-            Sharing practical insights on data engineering, data quality, cloud platforms and applied computing.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {blogPosts.map((post) => (
-            <BlogPostCard key={post.id} post={post} />
-          ))}
-        </div>
-
-        <h2 className="text-3xl font-bold mt-20 mb-8 text-white">Academic Publications</h2>
-        <div className="space-y-6">
-          {publications.map((publication) => (
-            <PublicationCard key={publication.id} publication={publication} />
-          ))}
-          
-        </div>
-      </div>
-    </main>
-  )
+function Article({post, featured=false}:{post:(typeof blogPosts)[number];featured?:boolean}){
+  return <Link href={post.externalUrl || "/blog/"+post.slug} target={post.externalUrl?"_blank":undefined} rel={post.externalUrl?"noopener noreferrer":undefined} className={featured?"pf-blog-feature":"pf-blog-article"}>
+    <div className="pf-blog-cover"><img src={post.coverImage} alt="" width={1200} height={630} loading={featured?"eager":"lazy"}/></div>
+    <div className="pf-blog-copy">
+      <div className="pf-blog-meta">{post.externalUrl?"LINKEDIN ARTICLE":post.date+" · "+post.readTime}</div>
+      <h2>{post.title}</h2>
+      <p>{post.excerpt}</p>
+      <div className="pf-blog-topics">{post.tags.map(t=><span key={t}>{t}</span>)}</div>
+      <span className="pf-text-link">{post.externalUrl?"Read on LinkedIn":"Read article"} <ArrowUpRight size={16}/></span>
+    </div>
+  </Link>
 }
-
-type Publication = {
-  id: number
-  title: string
-  authors: string
-  conference: string
-  year: string
-  abstract: string
-  link: string
-}
-
-const publications: Publication[] = [
-  {
-    id: 1,
-    title: "AI-Powered Personalization and Decision Support in E-Commerce: The NearKart Platform",
-    authors: "Academic capstone project",
-    conference: "IJSRST, Vol. 12, Issue 14, pp. 424–432",
-    year: "2025",
-    abstract: "Research on e-commerce personalization and decision support. DOI identifier: IJSRST25121440.",
-    link: "/research/nearkart",
-  },
-]
-
-function BlogPostCard({ post }: { post: (typeof blogPosts)[0] }) {
-  return (
-    <Card className="bg-neutral-900 border-neutral-800 overflow-hidden hover:border-indigo-600/50 transition-all duration-300 h-full flex flex-col rounded-2xl">
-      <div className="pf-cover">
-        <img src={post.coverImage || "/placeholder.svg"} alt={post.title} className="w-full h-full object-cover" />
-      </div>
-      <CardHeader>
-        <div className="flex items-center gap-4 text-sm text-neutral-400 mb-2">
-          <div className="flex items-center">
-            <Calendar className="h-4 w-4 mr-1" />
-            <span>{post.date}</span>
-          </div>
-          <div className="flex items-center">
-            <Clock className="h-4 w-4 mr-1" />
-            <span>{post.readTime}</span>
-          </div>
-        </div>
-        <CardTitle className="text-white">{post.title}</CardTitle>
-        <div className="flex flex-wrap gap-2 mt-2">
-          {post.tags.map((tag) => (
-            <Badge key={tag} variant="outline" className="bg-neutral-800 text-indigo-400 border-indigo-900/50">
-              {tag}
-            </Badge>
-          ))}
-        </div>
-      </CardHeader>
-      <CardContent className="flex-grow">
-        <CardDescription className="text-neutral-400">{post.excerpt}</CardDescription>
-      </CardContent>
-      <CardFooter>
-        <Button className="text-indigo-400 bg-transparent hover:bg-indigo-600/30 hover:text-indigo-300 p-3" asChild>
-          <Link href={post.externalUrl || `/blog/${post.slug}`} target={post.externalUrl ? "_blank" : undefined} rel={post.externalUrl ? "noopener noreferrer" : undefined}>
-            <span>{post.externalUrl ? "Read on LinkedIn" : "Read More"}</span>
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
-      </CardFooter>
-    </Card>
-  )
-}
-
-function PublicationCard({ publication }: { publication: Publication }) {
-  return (
-    <Card className="bg-neutral-900 border-neutral-800 hover:border-indigo-600/50 transition-all duration-300 rounded-2xl">
-      <CardHeader>
-        <div className="flex justify-between items-start">
-          <CardTitle className="text-white">{publication.title}</CardTitle>
-          <Badge className="bg-indigo-900/50 text-indigo-300 hover:bg-indigo-800/50">{publication.year}</Badge>
-        </div>
-        <CardDescription className="text-neutral-400">{publication.authors}</CardDescription>
-        <CardDescription className="text-indigo-400 font-medium">{publication.conference}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-neutral-400">{publication.abstract}</p>
-      </CardContent>
-      <CardFooter>
-        <Button variant="outline" className="border-indigo-600/50 text-indigo-400 hover:bg-indigo-950" asChild>
-          <Link href={publication.link}>View Publication</Link>
-        </Button>
-      </CardFooter>
-    </Card>
-  )
+export default function BlogPage(){
+  const [featured,...others]=blogPosts
+  return <main className="pf-home pf-blog">
+    <section className="pf-subhero"><span className="pf-kicker">NOTES FROM THE FIELD</span><h1 className="pf-subtitle">Writing.<br/><em>Learning out loud.</em></h1><p className="pf-subintro">Practical notes on data engineering, reliable pipelines, cloud platforms and applied computing.</p></section>
+    {featured && <section className="pf-blog-section"><span className="pf-kicker">FEATURED ARTICLE</span><Article post={featured} featured/></section>}
+    {others.length>0 && <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">FROM THE ARCHIVE</span><h2>More writing.</h2></div></div><div className="pf-blog-grid">{others.map(post=><Article key={post.id} post={post}/>)}</div></section>}
+    <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">ACADEMIC WORK</span><h2>Publications.</h2></div></div>
+      <Link href="/research/nearkart" className="pf-blog-publication"><div className="pf-publication-icon"><BookOpen size={25}/></div><div><span className="pf-kicker">IJSRST · 2025</span><h3>AI-Powered Personalization and Decision Support in E-Commerce: The NearKart Platform</h3><p>Vol. 12, Issue 14, pp. 424–432 · DOI identifier: IJSRST25121440</p><span className="pf-text-link">View research <ArrowUpRight size={16}/></span></div></Link>
+    </section>
+  </main>
 }

@@ -19,8 +19,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     const relatedPosts = post.relatedPosts ? getRelatedBlogPosts(post.relatedPosts) : []
 
     return (
-        <main className="min-h-screen bg-neutral-950 pt-24">
-            <div className="container py-12 px-4 md:py-16 max-w-4xl mx-auto">
+        <main className="pf-home pf-blog">
+            <div className="pf-detail pf-article-detail">
                 <Link
                     href="/blog"
                     className="inline-flex items-center text-neutral-400 hover:text-indigo-400 transition-colors mb-8"
@@ -32,15 +32,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="mb-8">
                     <div className="flex flex-wrap gap-2 mb-4">
                         {post.tags.map((tag) => (
-                            <Badge key={tag} className="bg-indigo-900/30 text-indigo-300 hover:bg-indigo-800/30">
+                            <Badge key={tag} className="pf-article-tag">
                                 {tag}
                             </Badge>
                         ))}
                     </div>
 
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-white">{post.title}</h1>
+                    <h1 className="pf-detail-title">{post.title}</h1>
 
-                    <div className="flex items-center gap-6 text-neutral-400 mb-8">
+                    <div className="pf-article-meta">
                         <div className="flex items-center">
                             <User className="h-4 w-4 mr-2" />
                             <span>{post.author.name}</span>
@@ -55,12 +55,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         </div>
                     </div>
 
-                    <div className="rounded-2xl overflow-hidden mb-10 bg-neutral-900">
+                    <div className="pf-article-cover">
                         <img src={post.coverImage || "/placeholder.svg"} alt={post.title} className="w-full h-auto object-cover" />
                     </div>
                 </div>
 
-                <div className="prose prose-invert prose-lg max-w-none">
+                <div className="pf-article-body">
                     {post.content.map((section, index) => {
                         switch (section.type) {
                             case "paragraph":
