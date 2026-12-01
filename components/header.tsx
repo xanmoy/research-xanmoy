@@ -8,7 +8,7 @@ const items = [
   {name:"About",href:"/about"},
   {name:"Research",href:"/research"},
   {name:"Writing",href:"/blog"},
-  {name:"Contact",href:"/contact"},
+  {name:"Say hi",href:"/contact"},
 ]
 
 export function Header(){
