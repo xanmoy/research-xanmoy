@@ -567,3 +567,9 @@ body { background: #101714; color: #e8eee7; }
 @keyframes pf-jarvis-dot{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
 @media(max-width:540px){.pf-jarvis-progress,.pf-jarvis-log,.pf-jarvis-composer{padding-left:16px;padding-right:16px}.pf-jarvis-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pf-jarvis-topics button{text-align:left;font-size:11px}.pf-jarvis-topics button svg{flex:none}}
 @media(prefers-reduced-motion:reduce){.pf-jarvis-line,.pf-jarvis-dots i{animation:none}}
+
+/* Integrate hero artwork into the page canvas rather than a separate card. */
+.pf-hero-pipeline,.light .pf-hero-pipeline{--flow-bg:transparent;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;}
+.pf-hero-pipeline .pf-pipeline-caption,.pf-hero-pipeline figcaption{display:none}
+.pf-hero-pipeline{grid-template-rows:minmax(0,1fr)!important}
+.pf-hero-pipeline .pf-pipeline-graphic{mask-image:radial-gradient(ellipse 78% 76% at center,#000 67%,transparent 100%);}
