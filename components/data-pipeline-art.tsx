@@ -1,96 +1,115 @@
-import { Database, Globe2, FileJson, Workflow, ShieldCheck, ArrowDownToLine, TriangleAlert, Activity, Clock3, ChartNoAxesCombined } from "lucide-react"
+import { Database, Globe2, FileJson, ArrowDownToLine, ShieldCheck, Activity, TriangleAlert, Clock3 } from "lucide-react"
 
-const routes = [
-  { d: "M82 64 C82 94 155 79 155 108", delay: -.3 },
-  { d: "M200 64 V108", delay: -1.1 },
-  { d: "M318 64 C318 94 245 79 245 108", delay: -2 },
-  { d: "M200 154 V171", delay: -.4 },
-  { d: "M200 201 V218", delay: -1 },
-  { d: "M200 274 V288 Q200 298 190 298 H119 Q109 298 109 308 V316", delay: -1.6 },
-  { d: "M109 354 V363 H272 Q282 363 282 353 V344", delay: -2.1 },
+// A conceptual pipeline, not production telemetry. All paths follow data direction.
+const wires = [
+  { d: "M65 68 V80 Q65 92 77 92 H139 Q151 92 151 104", delay: -.2 },
+  { d: "M200 68 V104", delay: -.9 },
+  { d: "M335 68 V80 Q335 92 323 92 H261 Q249 92 249 104", delay: -1.6 },
+  { d: "M129 150 V174", delay: -.5 },
+  { d: "M181 200 H219", delay: -1.1 },
+  { d: "M280 228 V249", delay: -1.7 },
+  { d: "M239 268 H155 Q145 268 145 278 V294", delay: -2.1 },
+  { d: "M145 344 V356 H287 Q297 356 297 346", delay: -2.5 },
 ]
 
 export function DataPipelineArt() {
   return (
-    <figure className="pf-hero-pipeline" style={{aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",gridTemplateRows:"auto minmax(0, 1fr) auto"}} aria-label="Animated conceptual ETL system">
-      <div className="pf-pipeline-caption"><span>DATA / INFRASTRUCTURE</span><span>ETL · 01</span></div>
+    <figure className="pf-hero-pipeline" style={{aspectRatio:"1 / 1",boxSizing:"border-box",display:"grid",gridTemplateRows:"auto minmax(0, 1fr) auto"}} aria-label="Animated illustration of a complete ETL data pipeline">
+      <div className="pf-pipeline-caption"><span>DATA SYSTEMS / 01</span><span>ETL ARCHITECTURE</span></div>
       <svg className="pf-pipeline-graphic" style={{width:"100%",height:"100%",minHeight:0,margin:0}} viewBox="0 0 400 380" role="img" aria-labelledby="etl-title etl-desc">
-        <title id="etl-title">Animated data integration architecture</title>
-        <desc id="etl-desc">Databases, APIs and files converge at an extraction module, then flow through raw staging and a transformation engine. A quality gate routes valid records through loading to the warehouse and analytics, and invalid records to quarantine. Orchestration and observability oversee the workflow. All activity is illustrative.</desc>
+        <title id="etl-title">From raw data to analytical insight</title>
+        <desc id="etl-desc">SQL databases, APIs and files feed extraction, raw staging and transformation. A validation gate quarantines rejected records and loads valid data into an analytical warehouse, which serves dashboards. Scheduling and observability support the pipeline. All motion is illustrative.</desc>
         <defs>
-          <pattern id="etl-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="currentColor" opacity=".13"/></pattern>
-          <radialGradient id="etl-halo"><stop stopColor="var(--flow-ink)" stopOpacity=".12"/><stop offset="1" stopColor="var(--flow-ink)" stopOpacity="0"/></radialGradient>
-          <linearGradient id="etl-panel" x1="0" y1="0" x2="1" y2="1"><stop stopColor="var(--flow-node)"/><stop offset="1" stopColor="var(--flow-bg)"/></linearGradient>
-          <filter id="etl-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.8"/></filter>
+          <pattern id="etl-grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="currentColor" opacity=".12"/></pattern>
+          <radialGradient id="etl-ambient"><stop stopColor="var(--flow-ink)" stopOpacity=".13"/><stop offset="1" stopColor="var(--flow-ink)" stopOpacity="0"/></radialGradient>
+          <linearGradient id="etl-surface" x1="0" y1="0" x2="1" y2="1"><stop stopColor="var(--flow-node)"/><stop offset="1" stopColor="var(--flow-bg)"/></linearGradient>
+          <filter id="etl-bloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.3"/></filter>
+          <marker id="etl-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="var(--flow-line)"/></marker>
         </defs>
-        <rect width="400" height="380" rx="12" fill="url(#etl-grid)"/>
-        <ellipse cx="200" cy="192" rx="181" ry="177" fill="url(#etl-halo)"/>
-        <g fill="none" stroke="var(--flow-line)" strokeWidth=".8" opacity=".6">
-          <path d="M17 108 H12 V274 H17 M383 108 H388 V274 H383" strokeDasharray="3 5"/>
-        </g>
-        {routes.map(({d,delay},i)=><g key={d}>
-          <path d={d} fill="none" stroke="var(--flow-line)" strokeWidth="4" opacity=".17" strokeLinecap="round"/>
-          <path d={d} className="pf-flow-wire" style={{strokeWidth:1.3}}/>
-          <path d={d} pathLength="100" className="pf-flow-pulse" style={{animationDelay:delay+"s",animationDuration:"2.8s",strokeDasharray:"15 85",strokeWidth:5,filter:"url(#etl-glow)",opacity:.8}}/>
-          <path d={d} pathLength="100" className="pf-flow-pulse" style={{animationDelay:delay+"s",animationDuration:"2.8s",strokeDasharray:"10 90",strokeWidth:2.4}}/>
-        </g>)}
+        <rect width="400" height="380" rx="14" fill="url(#etl-grid)"/>
+        <ellipse cx="200" cy="189" rx="195" ry="180" fill="url(#etl-ambient)"/>
         <g fontFamily="inherit" fill="var(--flow-ink)">
-          <text x="20" y="13" fontSize="8" letterSpacing="1.5" opacity=".66">01 / SOURCES</text>
-          {[{x:82,Icon:Database,label:"SQL"},{x:200,Icon:Globe2,label:"REST"},{x:318,Icon:FileJson,label:"FILES"}].map(({x,Icon,label})=><g key={label} transform={"translate("+x+" 36)"}>
-            <rect x="-33" y="-14" width="66" height="42" rx="10" fill="url(#etl-panel)" stroke="var(--flow-line)"/>
-            <Icon x={-10} y={-8} width={20} height={20} strokeWidth={1.6} color="var(--flow-ink)"/>
-            <text x="0" y="22" textAnchor="middle" fontSize="8" letterSpacing="1">{label}</text>
-            <circle cx="0" cy="28" r="2" fill="var(--flow-ink)"/>
+          {wires.map(({d,delay})=><g key={d}>
+            <path d={d} fill="none" stroke="var(--flow-line)" strokeWidth="5" opacity=".14" strokeLinecap="round"/>
+            <path d={d} className="pf-flow-wire" style={{strokeWidth:1.4}} markerEnd="url(#etl-tip)"/>
+            <path d={d} pathLength="100" className="pf-flow-pulse" style={{animationDelay:delay+"s",animationDuration:"3s",strokeDasharray:"14 86",strokeWidth:5,filter:"url(#etl-bloom)",opacity:.7}}/>
+            <path d={d} pathLength="100" className="pf-flow-pulse" style={{animationDelay:delay+"s",animationDuration:"3s",strokeDasharray:"7 93",strokeWidth:2.6}}/>
           </g>)}
-          <g transform="translate(108 108)">
-            <rect width="184" height="46" rx="10" fill="url(#etl-panel)" stroke="var(--flow-line)"/>
-            <ArrowDownToLine x={11} y={10} width={25} height={25} strokeWidth={1.5} color="var(--flow-ink)"/>
-            <text x="46" y="18" fontSize="12" fontWeight="600">Extract</text>
-            <text x="46" y="33" fontSize="9" opacity=".7">Connectors · CDC · batch</text>
-            <g transform="translate(148 12)" opacity=".8">{[0,1,2].map(i=><rect key={i} x={i*8} y={12-i*4} width="5" height={10+i*4} rx="1" fill="var(--flow-ink)"/>)}</g>
+          {/* Three individual sources, with visible output ports. */}
+          {[{x:65,Icon:Database,label:"DATABASE"},{x:200,Icon:Globe2,label:"API"},{x:335,Icon:FileJson,label:"FILES"}].map(({x,Icon,label})=><g key={label} transform={"translate("+x+" 12)"}>
+            <rect x="-35" width="70" height="56" rx="13" fill="url(#etl-surface)" stroke="var(--flow-line)"/>
+            <rect x="-30" y="5" width="60" height="46" rx="9" fill="none" stroke="var(--flow-line)" opacity=".25"/>
+            <Icon x={-13} y={7} width={26} height={26} strokeWidth={1.5} color="var(--flow-ink)"/>
+            <text y="45" textAnchor="middle" fontSize="9" letterSpacing=".8">{label}</text>
+            <circle cy="56" r="2.5" fill="var(--flow-ink)"/>
+          </g>)}
+          {/* Extraction bus */}
+          <g transform="translate(102 104)">
+            <rect width="196" height="46" rx="12" fill="url(#etl-surface)" stroke="var(--flow-line)"/>
+            <ArrowDownToLine x={13} y={10} width={25} height={25} strokeWidth={1.6} color="var(--flow-ink)"/>
+            <text x="49" y="19" fontSize="13" fontWeight="600">Extract</text>
+            <text x="49" y="33" fontSize="9" opacity=".75">Batch / incremental</text>
+            {[0,1,2,3].map(i=><rect key={i} x={159+i*7} y={29-i*4} width="4" height={7+i*4} rx="1" fill="var(--flow-ink)" opacity={.35+i*.15}/>)}
           </g>
-          <g transform="translate(119 171)">
-            <rect width="162" height="30" rx="7" fill="var(--flow-node)" stroke="var(--flow-line)"/>
-            {[0,1,2].map(i=><rect key={i} x={10+i*9} y="8" width="6" height="14" rx="2" fill="var(--flow-ink)" opacity={.35+i*.2}/>)}
-            <text x="44" y="19" fontSize="10.5" fontWeight="500">Raw staging / buffer</text>
+          {/* Control plane, deliberately outside the data path. */}
+          <g transform="translate(23 114)">
+            <Clock3 x={12} width={17} height={17} strokeWidth={1.5} color="var(--flow-ink)"/>
+            <text x="20" y="29" textAnchor="middle" fontSize="8.5">Schedule</text>
+            <path d="M43 9 H72" stroke="var(--flow-line)" strokeDasharray="2 3"/>
           </g>
-          <g transform="translate(28 126)">
-            <Clock3 width={17} height={17} x={10} y={0} strokeWidth={1.5} color="var(--flow-ink)"/>
-            <text x="18" y="29" textAnchor="middle" fontSize="8">Schedule</text>
-            <path d="M40 9 H65" stroke="var(--flow-line)" strokeDasharray="2 3"/>
+          <g transform="translate(337 114)">
+            <Activity x={10} width={17} height={17} strokeWidth={1.5} color="var(--flow-ink)"/>
+            <text x="18" y="29" textAnchor="middle" fontSize="8.5">Observe</text>
+            <path d="M-31 9 H-4" stroke="var(--flow-line)" strokeDasharray="2 3"/>
           </g>
-          <g transform="translate(320 126)">
-            <Activity width={17} height={17} x={10} y={0} strokeWidth={1.5} color="var(--flow-ink)"/>
-            <text x="18" y="29" textAnchor="middle" fontSize="8">Monitor</text>
-            <path d="M-28 9 H-2" stroke="var(--flow-line)" strokeDasharray="2 3"/>
+          {/* Raw data is represented by a stack of files. */}
+          <g transform="translate(77 174)">
+            <rect width="104" height="54" rx="10" fill="url(#etl-surface)" stroke="var(--flow-line)"/>
+            {[0,1,2].map(i=><g key={i} transform={"translate("+(10+i*5)+" "+(7+i*5)+")"}><rect width="26" height="19" rx="3" fill="var(--flow-node)" stroke="var(--flow-ink)" strokeOpacity=".7"/><path d="M5 6H20 M5 11H16" stroke="var(--flow-ink)" opacity=".55"/></g>)}
+            <text x="56" y="21" fontSize="10" fontWeight="600">Stage</text>
+            <text x="56" y="34" fontSize="8.5" opacity=".75">Raw data</text>
           </g>
-          <g transform="translate(109 218)">
-            <rect width="182" height="56" rx="12" fill="url(#etl-panel)" stroke="var(--flow-ink)" strokeOpacity=".65"/>
-            <rect x="5" y="5" width="172" height="46" rx="8" fill="none" stroke="var(--flow-line)" opacity=".5"/>
-            <Workflow x={14} y={12} width={24} height={24} strokeWidth={1.5} color="var(--flow-ink)"/>
-            <text x="47" y="19" fontSize="12" fontWeight="600">Transform</text>
-            <text x="47" y="32" fontSize="9" opacity=".75">Clean · join · deduplicate</text>
-            <ShieldCheck x={47} y={38} width={11} height={11} strokeWidth={1.7} color="var(--flow-ink)"/>
-            <text x="61" y="47" fontSize="8.5">Quality gate / validate</text>
+          {/* Processing chip: input cells enter a matrix, output rows emerge. */}
+          <g transform="translate(219 174)">
+            <rect width="122" height="54" rx="10" fill="url(#etl-surface)" stroke="var(--flow-ink)" strokeOpacity=".65"/>
+            <rect x="6" y="6" width="36" height="42" rx="5" fill="none" stroke="var(--flow-line)"/>
+            {[0,1,2,3,4,5,6,7,8].map(i=><rect key={i} x={11+(i%3)*9} y={10+Math.floor(i/3)*11} width="6" height="7" rx="1.5" fill="var(--flow-ink)" opacity={[.25,.65,.4,.9,.35,.7,.5,.8,.3][i]}/>)}
+            <text x="50" y="20" fontSize="11" fontWeight="600">Transform</text>
+            <text x="50" y="33" fontSize="8.5" opacity=".75">Clean / join</text>
+            <text x="50" y="44" fontSize="8.5" opacity=".75">Deduplicate</text>
           </g>
-          <path d="M291 258 H311 Q321 258 321 268 V286" fill="none" stroke="#c98e59" strokeWidth="1.3" strokeDasharray="3 4"/>
-          <g transform="translate(310 287)" color="#c98e59">
-            <TriangleAlert width={22} height={22} strokeWidth={1.5}/>
-            <text x="11" y="33" fontSize="8" textAnchor="middle" fill="#c98e59">Quarantine</text>
+          {/* Quality gate and separate rejected-record destination. */}
+          <g transform="translate(239 249)">
+            <rect width="82" height="38" rx="10" fill="var(--flow-node)" stroke="var(--flow-ink)" strokeOpacity=".75"/>
+            <ShieldCheck x={8} y={9} width={20} height={20} strokeWidth={1.6} color="var(--flow-ink)"/>
+            <text x="34" y="23" fontSize="10.5" fontWeight="600">Validate</text>
           </g>
-          <rect x="132" y="289" width="49" height="17" rx="8" fill="var(--flow-bg)" stroke="var(--flow-line)"/>
-          <text x="156.5" y="300.5" fontSize="8.5" textAnchor="middle">Load</text>
-          <g transform="translate(61 316)">
-            <path d="M0 9V31C0 43 96 43 96 31V9" fill="var(--flow-node)" stroke="var(--flow-line)"/>
-            <ellipse cx="48" cy="9" rx="48" ry="9" fill="var(--flow-node)" stroke="var(--flow-ink)" strokeOpacity=".65"/>
-            <path d="M0 20C0 32 96 32 96 20" fill="none" stroke="var(--flow-line)"/>
-            <text x="48" y="25" fontSize="10" textAnchor="middle" fontWeight="600">Warehouse</text>
+          <path d="M321 268 H353" stroke="#c98e59" strokeWidth="1.5" strokeDasharray="3 4" fill="none"/>
+          <g transform="translate(366 268)">
+            <TriangleAlert x={-9} y={-9} width={18} height={18} strokeWidth={1.6} color="#c98e59"/>
+            <text x="0" y="20" textAnchor="middle" fontSize="8" fill="#c98e59">REJECT</text>
           </g>
-          <g transform="translate(235 316)">
-            <rect width="94" height="28" rx="7" fill="url(#etl-panel)" stroke="var(--flow-line)"/>
-            <ChartNoAxesCombined x={7} y={6} width={16} height={16} strokeWidth={1.6} color="var(--flow-ink)"/>
-            <text x="29" y="18" fontSize="10" fontWeight="500">Analytics</text>
+          <rect x="171" y="259" width="48" height="18" rx="9" fill="var(--flow-bg)" stroke="var(--flow-line)"/>
+          <text x="195" y="271" textAnchor="middle" fontSize="9">Load</text>
+          {/* Warehouse: dimensional, stacked storage layers. */}
+          <g transform="translate(79 294)">
+            <path d="M0 11 V37 C0 54 132 54 132 37 V11" fill="url(#etl-surface)" stroke="var(--flow-line)"/>
+            <path d="M0 23 C0 40 132 40 132 23" fill="none" stroke="var(--flow-line)"/>
+            <ellipse cx="66" cy="11" rx="66" ry="11" fill="var(--flow-node)" stroke="var(--flow-ink)" strokeOpacity=".7"/>
+            <path d="M49 7 L66 3 L83 7 L66 11 Z M49 11 L66 15 L83 11" stroke="var(--flow-ink)" fill="none" strokeWidth="1.1"/>
+            <text x="66" y="40" textAnchor="middle" fontSize="11" fontWeight="600">Warehouse</text>
           </g>
+          {/* Mini analytical dashboard, not a generic chart icon. */}
+          <g transform="translate(249 294)">
+            <rect width="96" height="52" rx="9" fill="url(#etl-surface)" stroke="var(--flow-line)"/>
+            <path d="M0 12 H96" stroke="var(--flow-line)"/>
+            {[0,1,2].map(i=><circle key={i} cx={8+i*6} cy="6" r="1.5" fill="var(--flow-ink)" opacity=".65"/>)}
+            <text x="54" y="9" fontSize="7.5" textAnchor="middle">Analytics</text>
+            <path d="M10 42H86 M10 20V42" fill="none" stroke="var(--flow-line)"/>
+            {[9,15,11,20,25].map((h,i)=><rect key={i} x={16+i*13} y={41-h} width="8" height={h} rx="1.5" fill="var(--flow-ink)" opacity={.3+i*.12}/>)}
+            <path d="M20 32L33 26L46 30L59 21L72 16" stroke="var(--flow-ink)" strokeWidth="1.4" fill="none" strokeLinejoin="round"/>
+          </g>
+          <text x="24" y="371" fontSize="8" letterSpacing="1.2" opacity=".65">SOURCE → PROCESS → SERVE</text>
         </g>
       </svg>
       <figcaption><span className="pf-flow-status"><i/> Pipeline simulation</span><span>Illustrative architecture</span></figcaption>
