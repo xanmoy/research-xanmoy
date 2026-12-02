@@ -526,3 +526,44 @@ body { background: #101714; color: #e8eee7; }
 @media(max-width:800px){.pf-contact-layout{grid-template-columns:1fr;gap:30px}.pf-contact-intro{padding:52px 0 30px}.pf-contact-aside{padding:6px 0}.pf-contact-v2{padding-bottom:48px}}
 @media(max-width:540px){.pf-contact-card{border-radius:20px}.pf-contact-card-head,.pf-contact-fields{padding:19px}.pf-contact-fields{gap:20px}.pf-contact-field-pair{grid-template-columns:1fr;gap:20px}.pf-contact-intro .pf-subintro{font-size:17px}.pf-contact-secure{font-size:10px}.pf-contact-card-head{gap:10px}.pf-contact-mark{width:42px;height:42px}.pf-contact-verification{padding:10px}.pf-contact-count{margin-top:-13px}}
 @media(prefers-reduced-motion:reduce){.pf-contact-v2 *{transition:none!important}.pf-contact-v2 .animate-spin{animation:none!important}}
+
+
+/* JARVIS conversational composer, using contact v2 theme tokens. */
+.pf-jarvis-mark{position:relative;box-shadow:0 0 24px color-mix(in srgb,var(--ct-accent) 14%,transparent)}
+.pf-jarvis .pf-contact-card-head h2{display:flex;align-items:center;gap:9px;letter-spacing:.03em;font-size:20px}
+.pf-jarvis-online{width:6px;height:6px;border-radius:50%;background:var(--ct-accent);box-shadow:0 0 0 4px var(--ct-soft)}
+.pf-jarvis-reset{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--ct-border);border-radius:11px;color:var(--ct-muted)}
+.pf-jarvis-reset:hover{background:var(--ct-soft);color:var(--ct-text)}
+.pf-jarvis-reset:disabled{opacity:.4}
+.pf-jarvis-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:18px 26px 0}
+.pf-jarvis-progress>div{font-size:10px;color:var(--ct-muted);display:grid;gap:6px}
+.pf-jarvis-progress i{height:3px;border-radius:8px;background:var(--ct-border)}
+.pf-jarvis-progress [data-state=current] i,.pf-jarvis-progress [data-state=done] i{background:var(--ct-accent)}
+.pf-jarvis-progress [data-state=current]{color:var(--ct-text);font-weight:600}
+.pf-jarvis-log{height:clamp(200px,36vh,310px);overflow-y:auto;display:flex;flex-direction:column;gap:15px;padding:20px 26px;scrollbar-width:thin;scrollbar-color:var(--ct-border) transparent}
+.pf-jarvis-date{font-size:9px;letter-spacing:.13em;text-align:center;color:var(--ct-muted);margin-bottom:4px}
+.pf-jarvis-line{display:flex;align-items:flex-end;gap:8px;flex:none;animation:pf-jarvis-enter .24s ease-out both}
+.pf-jarvis-line.visitor{justify-content:flex-end}
+.pf-jarvis-avatar{width:29px;height:29px;flex:none;display:grid;place-items:center;background:var(--ct-soft);border:1px solid var(--ct-border);border-radius:10px;color:var(--ct-accent)}
+.pf-jarvis-bubble{max-width:84%;padding:12px 15px;border-radius:16px 16px 16px 4px;background:var(--ct-soft);color:var(--ct-text);font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.pf-jarvis-line.visitor .pf-jarvis-bubble{background:var(--ct-accent);color:var(--ct-on-accent);border-radius:16px 16px 4px 16px}
+.pf-jarvis-composer{display:flex;flex-direction:column;gap:12px;padding:18px 26px;border-top:1px solid var(--ct-border)}
+.pf-jarvis-hint{font-size:11px;font-weight:600;color:var(--ct-muted)}
+.pf-jarvis-topics button{border-radius:12px;justify-content:space-between;gap:10px;padding:12px 13px}
+.pf-jarvis-skip{font-size:12px;display:flex;align-items:center;gap:7px;color:var(--ct-muted);align-self:flex-start;padding:4px}
+.pf-jarvis-input{display:flex;align-items:flex-end;padding:8px;background:var(--ct-input);border:1px solid var(--ct-border);border-radius:16px;gap:8px}
+.pf-jarvis-input:focus-within{border-color:var(--ct-accent)}
+.pf-jarvis-input :is(input,textarea){flex:1;min-width:0;width:100%;padding:10px 8px;background:transparent;color:var(--ct-text);font-size:16px;outline:none;resize:vertical}
+.pf-jarvis-input :is(input,textarea)::placeholder{color:var(--ct-muted);opacity:.8}
+.pf-jarvis-input button{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--ct-accent);color:var(--ct-on-accent)}
+.pf-jarvis-input button:disabled{opacity:.35;cursor:not-allowed}
+.pf-jarvis-count{text-align:right;font-size:10px;color:var(--ct-muted)}
+.pf-jarvis-footer{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 15px 17px;color:var(--ct-muted);font-size:10px}
+.pf-jarvis-confirm{display:flex;align-items:center;gap:8px;color:var(--ct-accent);font-size:13px}
+.pf-jarvis-dots{display:flex;gap:5px;padding:5px 1px}
+.pf-jarvis-dots i{width:6px;height:6px;background:var(--ct-accent);border-radius:50%;animation:pf-jarvis-dot 1s infinite alternate}
+.pf-jarvis-dots i:nth-child(2){animation-delay:.2s}.pf-jarvis-dots i:nth-child(3){animation-delay:.4s}
+@keyframes pf-jarvis-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pf-jarvis-dot{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+@media(max-width:540px){.pf-jarvis-progress,.pf-jarvis-log,.pf-jarvis-composer{padding-left:16px;padding-right:16px}.pf-jarvis-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pf-jarvis-topics button{text-align:left;font-size:11px}.pf-jarvis-topics button svg{flex:none}}
+@media(prefers-reduced-motion:reduce){.pf-jarvis-line,.pf-jarvis-dots i{animation:none}}
